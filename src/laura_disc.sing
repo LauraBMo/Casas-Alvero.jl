@@ -1,0 +1,45 @@
+LIB "resolve.lib"; // blowup;
+LIB "matrix.lib"; // symmatricPower
+LIB "primdec.lib"; // primdecGZT
+LIB "numerAlg.lib"; // Equal
+LIB "ncalg.lib";
+LIB "poly.lib";
+LIB "sing.lib";
+LIB "latex.lib"; // texobj("",f);texpoly("",f);
+LIB "standard.lib";
+LIB "sing.lib"; //slocus (singular locus)
+
+int d = 6;
+ring R=32003, (A(1..(d-1)),x), dp;
+ring R=0, (A(1..(d-1)),x), dp;
+ring R=(complex,30,j), (A(1..(d-1)),x), dp;
+
+// ring S=R, x, dp;
+
+poly P = x^d;
+for (int i=1; i<d; i++)
+{
+   P=P+A(i)*x^i;
+}
+
+poly Q = diff(P,x);
+list Ders = Q;
+list Res;
+for (int i=1; i<d-1; i++)
+{
+  Res = insert(Res, resultant(P,Q,x));
+  Q = diff(Q,x);
+  Ders = insert(Ders, Q);
+};
+
+poly f1 = Res[4]/A(1)^2;
+
+ideal I = Res[1], Res[2], Res[3];
+
+reduce(f1, std(I));
+// not zero...
+
+
+ideal J = I, f1;
+
+list L = primdecGTZ(J);
