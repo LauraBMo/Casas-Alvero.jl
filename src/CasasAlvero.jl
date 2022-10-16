@@ -44,6 +44,8 @@ function HCVariables(d; symbol = :A)
     return [HC.Variable(symbol, i) for i in _index(d)];
 end
 
+# It must be coherent with P's def. in Nemoresultants.
+_index(d) = 1:(d-1)
 # d >= 3
 function Nemoresultants(S, I)
     R, x = Nemo.PolynomialRing(S, "x");
@@ -61,12 +63,15 @@ function Nemoresultants(S, I)
     @debug "The derivatives are:" grad(P)
     return res = [_resultant(P, p) for p in grad(P)[I]]
 end
+function Nemoresultants(d::Int)
+    I = _index(d)
+    S, A = Nemo.PolynomialRing(Nemo.QQ, ["A$i" for i in I])
+    return Nemoresultants(S, I)
+end
 
 # hc_vars = [HC.Variable(:A, i) for i in I]
 function HCresultants(d, vars)
-    I = 2:(d-1)
-    S, A = Nemo.PolynomialRing(Nemo.QQ, ["A$i" for i in I])
-    map(Nemoresultants(S, I)) do r
+    map(Nemoresultants(d)) do r
         hc_r = NemoToHC!(0, r, vars)
         HCnormalizepoly(hc_r, vars)
     end
