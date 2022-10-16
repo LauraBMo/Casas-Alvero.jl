@@ -57,6 +57,8 @@ function Nemoresultants(S, I)
     # Now, we have d-2 letters A2,..,A(d-1)
     # AND d-2 derivatives P^(2),...,P^(d-1) for resultants
     # polys = grad(P)
+    @debug "The generic poly is:" P
+    @debug "The derivatives are:" grad(P)
     return res = [_resultant(P, p) for p in grad(P)[I]]
 end
 
