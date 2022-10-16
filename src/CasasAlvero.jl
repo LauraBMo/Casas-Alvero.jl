@@ -31,7 +31,7 @@ function max_coeff(p, vars, expanded = false)
     return maximum(HC.coefficients(p, vars, expanded = expanded))
 end
 
-function reduced_resultant(p, q)
+function _resultant(p, q)
     r = Nemo.resultant(p, q)
     return r//Nemo.content(r)
 end
@@ -53,7 +53,7 @@ function Nemoresultants(S, I)
     # Now, we have d-2 letters A2,..,A(d-1)
     # AND d-2 derivatives P^(2),...,P^(d-1) for resultants
     # polys = grad(P)
-    return res = [reduced_resultant(P, p) for p in grad(P)[I]]
+    return res = [_resultant(P, p) for p in grad(P)[I]]
 end
 
 # hc_vars = [HC.Variable(:A, i) for i in I]
