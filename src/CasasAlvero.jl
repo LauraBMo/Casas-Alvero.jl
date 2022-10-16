@@ -30,7 +30,7 @@ end
 
 function reduced_resultant(p, q)
     r = Nemo.resultant(p, q)
-    return r//Nemo.content(r)
+    # return r//Nemo.content(r)
 end
 
 function HCnormalizepoly(p, vars)
