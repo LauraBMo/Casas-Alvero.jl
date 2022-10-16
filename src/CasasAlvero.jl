@@ -42,11 +42,12 @@ function Nemoresultants(S, I)
     R, x = Nemo.PolynomialRing(S, "x");
     # wlog:
     # We assume our poly P monic: Ad=1 (dehomog.)
-    # Shearing a root with its 1st derivative means having a double root.
-    # We assume it is at zero: A0=A1=0 (via linear change of coordinates).
-    z = fmpq(0)
-    P = R([z, z, gens(S)..., z+1])
-
+    # Now we have A0,...,A(d-1) letters, d,
+    # but P^(1),...P^(d-1) resultants, d-1.
+    # So, let's assume at leats one root is at zero:
+    z = S(0)
+    P = R([z, gens(S)..., z+1])
+    # 0*x^0 + A(I[1])*x^1 + .... + A(I[d-1])*x^(d-1) + x^d
     # Now, we have d-2 letters A2,..,A(d-1)
     # AND d-2 derivatives P^(2),...,P^(d-1) for resultants
     # polys = grad(P)
