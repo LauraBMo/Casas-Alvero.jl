@@ -3,6 +3,9 @@ module CasasAlvero
 using HomotopyContinuation, Nemo
 const HC = HomotopyContinuation
 
+export _index, grad, NemoToHC!, _resultant,
+    HCnormalizepoly, HCVariables, Nemoresultants, HCresultants
+
 function grad!(out, P)
     out[begin] = Nemo.derivative(P)
     I = eachindex(out)
