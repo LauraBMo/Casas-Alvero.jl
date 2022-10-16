@@ -40,6 +40,10 @@ function HCnormalizepoly(p, vars)
     return HC.expand(p/max_coeff(p, vars))
 end
 
+function HCVariables(d; symbol = :A)
+    return [HC.Variable(symbol, i) for i in _index(d)];
+end
+
 # d >= 3
 function Nemoresultants(S, I)
     R, x = Nemo.PolynomialRing(S, "x");
