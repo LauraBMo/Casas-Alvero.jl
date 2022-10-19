@@ -1,0 +1,119 @@
+LIB "resolve.lib"; // blowup;
+LIB "matrix.lib"; // symmatricPower
+LIB "primdec.lib"; // primdecGZT
+LIB "numerAlg.lib"; // Equal
+LIB "ncalg.lib";
+LIB "poly.lib";
+LIB "sing.lib";
+LIB "latex.lib"; // texobj("",f);texpoly("",f);
+LIB "standard.lib";
+LIB "sing.lib"; //slocus (singular locus)
+
+proc list_resultants (poly P, poly x)
+{
+  poly Q = P;
+  // list Ders;
+  list Res;
+  for (int i=1; i<deg(P); i++)
+    {
+      Q = diff(Q,x);
+      Res = insert(Res, resultant(P,Q,x), size(Res));
+      // Ders = insert(Ders, Q);
+    };
+  return(Res);
+  // return(Res, Ders);
+}
+
+proc ith_diff (poly P, poly x, int I)
+{
+  poly Q = P;
+  for (int i=0; i<I; i++)
+    {
+      Q = diff(Q,x);
+    };
+  return(Q);
+}
+
+proc ith_resultant (poly P, poly x, int I)
+{
+  poly Q = ith_diff(P, x, I);
+  return(resultant(P,Q,x));
+}
+
+int d = 7;
+ring R=32003, (A(0..d),x), dp;
+// ring R=0, (A(1..(d-1)),x), dp;
+// ring R=(complex,30,j), (A(1..(d-1)),x), dp;
+
+// ring S=R, x, dp;
+
+poly P = x^d;
+for (int i=1; i<d; i++)
+  {
+    P=P+A(i)*x^i;
+  };
+
+// For this class of polys, i-th-resultant factorizes as:
+// A(i)^n*g_i(...) for some n and g_i.
+// Question: Is the radical of the ideal I_i = (A(i), g_j for j != i) just the irrelevant ideal?.;
+// Ideally it would be... So, we just need to look for non-zero solutions in the ideal (g_i for i)
+proc list_skew (list L, intvec v)
+{
+  list out;
+  for (int i=1; i<size(L)+1; i++)
+    {
+      out[i] = L[i][1][v[i]];
+    };
+  return(out);
+};
+proc list_factorize (list L)
+{
+  list out;
+  for (int i=1; i<size(L)+1; i++)
+    {
+      out[i] = factorize(L[i]);
+    };
+  return(out);
+};
+
+
+list Res, fRes, sRes;
+Res = list_resultants(P, x);
+fRes = list_factorize(Res);
+
+// Hard coded list of position for polys I want in fRes.
+intvec v = 2,2,2,2,2,2;
+sRes = list_skew(fRes, v);
+
+proc ith_ideal (list L, int i)
+{
+  ideal I = A(i);
+  for (int j=1; j<size(L)+1; j++)
+    {
+      if (i <> j)
+        {
+          I = I, L[j];
+        }
+    };
+  return(I);
+};
+proc i_ideal (list L)
+{
+  ideal I = L[1];
+  for (int j=2; j<size(L)+1; j++)
+    {
+      I = I, L[j];
+    };
+  return(I);
+};
+
+// These are the irrelevant ideal for all i=1,..,d-1
+ideal I = ith_ideal(sRes, 5);
+ideal J = radical(I);
+std(J);
+
+ideal K = i_ideal(sRes);
+
+std(radical(K));
+
+list L = primdecGTZ(J);
