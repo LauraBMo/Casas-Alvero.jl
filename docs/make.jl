@@ -1,10 +1,10 @@
-using Casas-Alvero
+using CasasAlvero
 using Documenter
 
-DocMeta.setdocmeta!(Casas-Alvero, :DocTestSetup, :(using Casas-Alvero); recursive=true)
+DocMeta.setdocmeta!(CasasAlvero, :DocTestSetup, :(using CasasAlvero); recursive=true)
 
 makedocs(;
-    modules=[Casas-Alvero],
+    modules=[CasasAlvero],
     authors="Laura Brustenga i Moncusí <brust@math.ku.dk> and contributors",
     repo="https://github.com/LauraBMo/Casas-Alvero.jl/blob/{commit}{path}#{line}",
     sitename="Casas-Alvero.jl",

@@ -1,3 +1,6 @@
 [deps]
-Casas-Alvero = "82921d19-6e63-470c-8e60-efeb261a5897"
+CasasAlvero = "82921d19-6e63-470c-8e60-efeb261a5897"
 Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+
+[sources]
+CasasAlvero = {path = ".."}

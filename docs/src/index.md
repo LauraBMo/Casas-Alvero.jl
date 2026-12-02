@@ -1,14 +1,14 @@
 ```@meta
-CurrentModule = Casas-Alvero
+CurrentModule = CasasAlvero
 ```
 
-# Casas-Alvero
+# CasasAlvero
 
-Documentation for [Casas-Alvero](https://github.com/LauraBMo/Casas-Alvero.jl).
+Tools for the Casas–Alvero problem, and access to the family database in `lib/CAFamilies`.
 
 ```@index
 ```
 
 ```@autodocs
-Modules = [Casas-Alvero]
+Modules = [CasasAlvero, CasasAlveroNemoExt, CasasAlveroHCExt]
 ```
