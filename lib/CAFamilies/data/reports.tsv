@@ -205,3 +205,14 @@ smx6fojbb/m5	m5/higher_dummy_smith_obstruction.md	Higher-dummy critical pivots: 
 smx6fojbb/m6	m6/descent_signed_support.md	Centre-ended compositions and signed mixed-support progressions	12365
 smx6fojbb/m7	m7/single_visible_centre_resultant.md	A single Lucas-visible centre gives a nonzero full-tail resultant	10274
 smx6fojbb/m8	m8/hasse_multiplicity_audit.md	Exact Hasse multiplicity tableaux: an incidence audit and a blocked shortcut	10585
+smx6v6stf/m1	results/SOLUTION.md	Exact opposite-pair exclusions on the remaining 36 all-odd CA35 five-term supports	9557
+smx6v6stf/m2	results/REPORT_14242.md	Independent full-resultant replay of CA35 support index 14242	7270
+smx6v6stf/m3	results/structural_deflated/SOLUTION.md	Sparse structural resultant proof of all 159 archived fully-distinct systems	9920
+smx6v6stf/m4	SOLUTION.md	Complete generic and sign-collision exclusion of the last 36 CA35 fully-distinct systems	8849
+smx6v6stf/m5	results/band_0_40_report.md	Full-degree resultant reconstruction for repaired-band positions 0 through 40	11771
+smx6v6stf/m6	results/report.md	Full-degree resultant reconstruction for repaired-band positions 41 through 81	12241
+smx6v6stf/m7	results/proof.md	Full-degree resultant reconstruction for repaired-band positions 82 through 122	8753
+smx6v6stf/m8	results/REFEREE-REPORT.md	Direct full-resultant replay and band-artifact audit for 14 CA35 systems	9600
+smx7assjn/m5	SCOPE_AUDIT.md	Independent regeneration of the scoped CA35 five-term witness coverage	12198
+smx7assjn/m7	SOLUTION.md	Exact odd three-pair CA35 exclusions with full inner support	8712
+smx7assjn/m8	results/TRANSPORT_AUDIT.md	Independent sparse-resultant degree and primitive-lift transport audit	10007
