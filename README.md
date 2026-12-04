@@ -82,6 +82,17 @@ Or open `lib/CAFamilies/db/` as an **Obsidian vault** — front matter and `[[id
 native, so the graph view and backlinks work with no plugin. Start with
 [`lib/CAFamilies/README.md`](lib/CAFamilies/README.md).
 
+The published documentation site carries the same material: an interactive browser at
+`/families.html` plus the generated figures. After changing cards, refresh it with
+
+```bash
+lib/CAFamilies/bin/cafam build
+lib/CAFamilies/bin/cafam export html --out docs/src/families.html
+cp lib/CAFamilies/docs/img/*.png docs/src/img/
+```
+
+(`docs/src/` is the only place Documenter serves static files from, hence the copy.)
+
 A one-card sample of what the database encodes:
 
 ```yaml

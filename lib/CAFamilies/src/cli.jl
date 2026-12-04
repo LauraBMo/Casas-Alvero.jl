@@ -13,7 +13,7 @@ cafam — the Casas–Alvero family database
   cafam path <id-a> <id-b>                       shortest relation path between two cards
   cafam new <kind> <slug> [--title T]            create a card from the template
   cafam visuals                                  redraw docs/img/*.png
-  cafam export dot|mmd|json [--out FILE]         export the graph
+  cafam export dot|mmd|json|html [--out FILE]    export the graph or the browser
   cafam ls [--kind K] [--status S]               one line per card
 """
 
@@ -292,11 +292,12 @@ end
 function cmd_export(args)
     d = load_db(_root(args))
     pos = _positional(args)
-    isempty(pos) && error("usage: cafam export dot|mmd|json [--out FILE]")
+    isempty(pos) && error("usage: cafam export dot|mmd|json|html [--out FILE]")
     fmt = pos[1]; out = _opt(args, "--out")
     tmp = out === nothing ? tempname() : out
     fmt == "dot" ? write_dot(d, tmp) : fmt == "mmd" ? write_mermaid(d, tmp) :
-        fmt == "json" ? write(tmp, json(build_graphjson(d))) : error("unknown format $fmt")
+        fmt == "json" ? write(tmp, json(build_graphjson(d))) :
+        fmt == "html" ? write_html(d, tmp) : error("unknown format $fmt")
     if out === nothing
         print(read(tmp, String)); rm(tmp; force = true)
     else
