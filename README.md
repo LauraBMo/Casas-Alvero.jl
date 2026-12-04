@@ -44,7 +44,7 @@ julia> using Pkg; Pkg.instantiate()   # resolves CAFamilies from lib/CAFamilies
 julia> using CasasAlvero
 ```
 
-`[sources]` needs Julia ≥ 1.11 (`[compat] julia = "1.11"`).
+`[sources]` needs Julia ≥ 1.12 (`[compat] julia = "1.12"`, the version CI tests).
 
 ## The two halves
 
