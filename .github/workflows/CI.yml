@@ -55,5 +55,5 @@ jobs:
           julia --project=docs -e '
             using Documenter: DocMeta, doctest
             using Casas-Alvero
-            DocMeta.setdocmeta!(Casas-Alvero, :DocTestSetup, :(using Casas-Alvero); recursive=true)
+            DocMeta.setdocmeta!(CasasAlvero, :DocTestSetup, :(using Casas-Alvero); recursive=true)
             doctest(Casas-Alvero)'
