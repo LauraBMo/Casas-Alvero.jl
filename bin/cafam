@@ -3,4 +3,4 @@
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 julia_bin="${JULIA:-$(command -v julia || echo "$HOME/.local/bin/julia")}"
-exec "$julia_bin" --startup-file=no --project="$here/.." -e 'using CAFamilies; exit(CAFamilies.main(ARGS))' -- "$@"
+exec "$julia_bin" --startup-file=no --project="$here/.." -e 'using CasasAlvero; exit(CasasAlvero.main(ARGS))' -- "$@"

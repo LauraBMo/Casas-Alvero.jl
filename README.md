@@ -1,133 +1,170 @@
-# Casas-Alvero.jl
+# Casas–Alvero family database
 
-[![Build Status](https://github.com/LauraBMo/Casas-Alvero.jl/actions/workflows/CI.yml/badge.svg?branch=main)](https://github.com/LauraBMo/Casas-Alvero.jl/actions/workflows/CI.yml?query=branch%3Amain)
 [![Docs](https://img.shields.io/badge/docs-dev-blue.svg)](https://LauraBMo.github.io/Casas-Alvero.jl/dev/)
+[![Browse](https://img.shields.io/badge/browse-families.html-1f6feb)](https://LauraBMo.github.io/Casas-Alvero.jl/dev/families.html)
 
-Two things that belong together: **tools** for the Casas–Alvero problem, and the **family
-database** of the work done on it.
+A database of the **families of polynomials examined in the Casas–Alvero problem**, one card per
+family, with the results that settle them, the methods that failed, the literature, and the open
+fronts — plus the proof code that backs the claims.
+
+It is a research instrument, not a paper: **nothing here proves or disproves the conjecture.** What
+it does is make the state of the search *checkable*: every card that says a family is excluded must
+point at a result card, and that result must point at evidence and a command.
+
+```
+182 cards · 45 families · 96 results · 9 methods · 17 references · 7 strata · 5 questions · 1 plan
+274 run reports inventoried · 217 cited by cards · 57 awaiting a card or a ledger entry
+```
+
+## Read it in five minutes
+
+1. **Browse the cards as a graph** — [families.html](https://LauraBMo.github.io/Casas-Alvero.jl/dev/families.html).
+   Search `n35`, click a family, follow `settled_by` to the theorem that closes it, or
+   `distinct_from` to the theorem it must not be confused with.
+2. **See the shape** — [containment tree](https://LauraBMo.github.io/Casas-Alvero.jl/dev/img/containment-tree.png):
+   every family under its degree stratum, coloured by status.
+3. **Ask what is left** — `bin/cafam open` (or `build/where-to-look.md`): open fronts, ranked by degree.
+
+## Three ways to read it
+
+**As a website.** The links above. The site is rebuilt from the cards on every push; nothing is
+hand-written there.
+
+**As an Obsidian vault.** Clone, then *Open folder as vault* → `db/`. Front matter is native,
+`[[fam/some-card]]` links are native, so graph view, backlinks and search work with no plugin.
+Split panes: one for `plan/attack-plan`, one for the family you are reading.
+
+**As data.** `build/index.json` holds every card (id, title, kind, status, summary, edges, evidence,
+headings); `build/graph.json` the graph; `build/graph.dot` / `graph.mmd` for Graphviz and Mermaid.
+From Julia:
 
 ```julia
-julia> using CasasAlvero
-
-julia> hasse_derivatives([1, -2, 1])       # (x-1)^2 : H_0, H_1, H_2
-3-element Vector{Vector{Int64}}:
- [1, -2, 1]
- [0, 1, -2]
- [0, 0, 1]
-
-julia> is_pure_power([-8, 12, -6, 1]), pure_power_centre([-8, 12, -6, 1])
-(true, 2)
-
-julia> families_summary()
-(cards = 180, stratum = 7, family = 45, result = 96, method = 9,
- reference = 17, question = 5, plan = 1)
+using CasasAlvero
+d = load_db(".")                     # 182 cards
+d.byid["fam/n35-centred-5-term"].status      # :excluded
+[node.id for node in d.cards if node.status == "open"]
 ```
 
-## Layout
+Or from the shell, `bin/cafam query "Lucas" --kind result`, `bin/cafam show fam/n35-six-terms`,
+`bin/cafam path fam/n35-six-terms q/universal-ia`.
 
-```
-Casas-Alvero.jl/
-├── src/                 # this package: exact utilities, no heavy dependencies
-├── ext/                 # optional bridges, loaded only when Nemo / HC are present
-├── lib/CAFamilies/      # the family database (cards, checker, CLI, figures)
-├── docs/                # Documenter site
-├── test/                # Pkg.test() — fast, no Nemo, no HC
-├── notes/               # scratch, kept out of the package
-└── Project.toml         # [deps] CAFamilies + [sources] CAFamilies = lib/CAFamilies
-```
+## What a card is
 
-`CAFamilies` is a sub-package resolved through the `[sources]` section, so a fresh clone
-needs no registration and no `dev` call:
-
-```julia
-julia> using Pkg; Pkg.instantiate()   # resolves CAFamilies from lib/CAFamilies
-julia> using CasasAlvero
-```
-
-`[sources]` needs Julia ≥ 1.12 (`[compat] julia = "1.12"`, the version CI tests).
-
-## The two halves
-
-**CasasAlvero** — exact, small, tested:
-
-| function | meaning |
-|---|---|
-| `hasse_derivative(a, k)`, `hasse_derivatives(a)` | `H_k f = f^(k)/k!` on ascending coefficient vectors, exactly |
-| `pure_power_centre(a)`, `is_pure_power(a)` | is `f = c(x-b)^n`? and what is `b` |
-| `db_root()`, `families()`, `families_summary()` | the bundled database |
-
-**Optional extensions** (activated by loading the packages, so `Pkg.test()` stays fast):
-
-| function | needs | meaning |
-|---|---|---|
-| `grad(P)`, `grad!(out, P)` | `Nemo` | derivative ladder of a Nemo polynomial |
-| `to_hc(P, hcvars)`, `max_coeff(p, vars)` | `Nemo`, `HomotopyContinuation` | push a Nemo polynomial into HomotopyContinuation |
-
-`to_hc` returns the expression (the old `NemoToHC!` advertised mutation but rebinds `out`).
-
-## The family database
-
-[`lib/CAFamilies`](lib/CAFamilies) is a card database of the families of polynomials
-examined in this line of work: 180 cards (45 families, 96 results, 9 methods, 17 references,
-7 strata, 5 questions, 1 plan), 222 typed edges, and a citation for **every one of the 206
-member reports** of the runs behind it.
-
-```bash
-lib/CAFamilies/bin/cafam check     # validate every card and the graph
-lib/CAFamilies/bin/cafam build     # regenerate the HTML browser and figures
-lib/CAFamilies/bin/cafam open      # what is still open, ranked by degree
-```
-
-Or open `lib/CAFamilies/db/` as an **Obsidian vault** — front matter and `[[id]]` links are
-native, so the graph view and backlinks work with no plugin. Start with
-[`lib/CAFamilies/README.md`](lib/CAFamilies/README.md).
-
-The published documentation site carries the same material: an interactive browser at
-`/families.html` plus the generated figures. After changing cards, refresh it with
-
-```bash
-lib/CAFamilies/bin/cafam build
-lib/CAFamilies/bin/cafam export html --out docs/src/families.html
-cp lib/CAFamilies/docs/img/*.png docs/src/img/
-```
-
-(`docs/src/` is the only place Documenter serves static files from, hence the copy.)
-
-A one-card sample of what the database encodes:
-
-```yaml
-id: fam/n35-centred-5-term
-kind: family
-status: excluded              # 40,920 centred supports, complete
+```markdown
+---
+id: fam/n35-centred-5-term            # must equal the path db/fam/n35-centred-5-term.md
+title: "Degree 35, centred, exactly five nonzero terms (40,920 supports)"
+kind: family                          # stratum family result method reference question plan
+status: excluded                      # vocabulary per kind, checked
+tags: [n35, support, sparse, centred, p-adic]
 rel:
   - [part_of, strat/n35]
   - [settled_by, res/ca35-five-term]
   - [distinct_from, fam/n35-5-term-2-witness, "support statement vs witness-count statement"]
 evidence:
-  - path: ../.ultramath/smx69iv9s/m5/SOLUTION.md   # external: the run lives outside this repo
+  - path: ../.ultramath/smx69iv9s/m5/SOLUTION.md   # outside this repo: external
+    external: true
     cmd: "bash reproduce.sh"
+swarm: [smx69iv9s/m5]                 # validated against data/reports.tsv
+---
 ```
 
-The rule that keeps it honest: a card claiming `excluded` or `proved` must carry evidence and
-a `settled_by` edge to a result card, or the checker fails.
+Nine typed relations, each with a declared domain and range: `part_of`, `reduces_to`, `settled_by`,
+`attacks`, `blocked_by`, `uses`, `supersedes`, `equivalent_to`, `distinct_from`. Reference in
+[SCHEMA.md](SCHEMA.md).
 
-## What changed in this restructure
+**Status means what was checked, not what would be nice:**
 
-* the module could not load (`module Casas-Alvero` is `Casas - Alvero`, and the file had no
-  closing `end`); the package is now `CasasAlvero`, repo name unchanged;
-* `Nemo` / `HomotopyContinuation` moved from hard dependencies to weak dependencies with
-  extensions, so the core loads and tests in seconds;
-* `src/laura.jl` moved to `notes/laura-scratch.jl` (it is a commented scratchpad, not code);
-* the database entered as `lib/CAFamilies` with `[deps]` + `[sources]` wiring;
-* CI matrix updated from Julia 1.0/1.8 to 1.11/1/nightly (1.0 cannot parse `[sources]`).
+| kind | statuses | |
+|---|---|---|
+| family | `excluded` `partial` `open` `near-miss` `counterexample` | excluded = no non-pure-power member |
+| result | `proved` `formalized` `obstruction` `modular` `audit` `conditional` | `modular` ≠ `proved`; `obstruction` ≠ counterexample |
+| method | `active` `limited` `failed` `untested` | failed methods stay, with the reason |
+| reference | `read` `partial` `snippet-only` `unread` | provenance, honestly |
+| question | `open` `partial` `answered` | |
+| stratum | `open` `partial` `closed` | |
+| plan | `draft` `active` `superseded` | |
 
-## Status
+## How it stays true
 
-The database records what is known about the conjecture and does not settle it: no proof and
-no characteristic-zero counterexample. See `lib/CAFamilies/build/where-to-look.md` for the
-open fronts and `lib/CAFamilies/db/plan/attack-plan.md` for the current plan.
+`bin/cafam check` runs 26 rules with stable codes. The ones that matter:
 
-## Licence
+- a card claiming `excluded`/`proved` needs `evidence:` **and** a `settled_by` edge to a result card;
+- every `rel`, `refs`, `swarm` target must resolve, and `swarm` must exist in `data/reports.tsv`;
+- `part_of` must be acyclic, and the graph must stay in one piece;
+- `distinct_from` **requires a note** — the look-alike pairs are the expensive mistakes.
 
-MIT — see [LICENSE](LICENSE). The database text is additionally available under CC BY 4.0
-(see `lib/CAFamilies/LICENSE`).
+The database is also measured. `data/reports.tsv` is generated by `bin/cafam sync` from the project's
+run tree (274 reports at the last sync), and `build/coverage.md` lists every report no card cites —
+currently **57**, from the newest runs. That list is the content backlog: the invariant to maintain is
+that a report is either cited or listed in `res/superseded-reports` with a reason, and the tooling
+tells you when it is neither, instead of you hoping.
+
+## checks/ — the code behind the claims
+
+```
+checks/r-le-4/              # multiplicity ≥ n−4 ⇒ pure power, all n     (~13 s, 69/69)
+checks/n5-1-5-centroid/     # (n−5,1⁵) with the repeated root at the centre (~9 min, 8/8)
+```
+
+Each check is a directory with a `run.sh` and a README saying what it proves and what it costs. Cards
+point at them from `evidence:`. Most of the project's computation lives *outside* this repository (in
+the run directories) and is cited `external: true`; vendoring more of it here is the single most
+useful contribution.
+
+## Participate
+
+- **Start from the backlog** — `bin/cafam sync` then `build/coverage.md` lists the run reports no card
+cites. Folding one into a card is the highest-value routine contribution.
+
+**Add a family card** — copy an existing one, keep the id equal to the path, run `bin/cafam check`.
+- **Add a check** — a directory under `checks/`, a `run.sh`, a card that cites it with `cmd:` and
+  `status:`.
+- **Fix a status** — the most valuable edit. If a card claims more than its evidence says, downgrade
+  it; if a claim is now proved, add the result card and the `settled_by` edge.
+
+Full workflow, review checklist and the traps: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Gotchas
+
+- **`cafam check` prints ~204 warnings on a clone.** Each is an evidence path into the project's run
+  directories, which are not in this repo by design. Warnings are about *external evidence*, not
+  about correctness. Errors are errors.
+- **`modular` is not `proved`, an `obstruction` is not a counterexample, a `near-miss` is not a
+  counterexample.** The status vocabularies are separate on purpose.
+- **Look-alike cards.** "five monomials" vs "five distinct roots"; `(n−5,1⁵)` centroid vs
+  simple-centroid; the CA35 40,920-support map vs the 2,976 2+1+1 certificates. `distinct_from`
+  edges carry the note explaining the difference — read it before quoting a theorem.
+- **Generated files.** `build/`, `docs/img/`, `docs/src/img/`, `docs/src/families.html` are outputs
+  of `bin/cafam build`; `data/reports.tsv` is an output of `bin/cafam sync`. Don't hand-edit them.
+- **Obsidian vault root must be `db/`**, not the repository, or `[[fam/x]]` links will not resolve.
+- **The site lives at `/dev/`** until a release is tagged; the root URL redirects there.
+- **Julia ≥ 1.11** for the package (it uses no `[sources]` any more, but the tooling targets 1.11+).
+
+## Layout
+
+```
+db/            the cards — the product
+  strat/ fam/ res/ meth/ ref/ q/ plan/
+checks/        proof code, one directory per claim
+data/          reports.tsv (generated inventory of the runs)
+src/           the engine: parser, validator, graph, exporters, figures, sync
+bin/cafam      the CLI
+docs/          Documenter site + generated browser and figures
+test/          Pkg.test(): parser, database invariants, exporters, sync
+build/         generated: index.json, graph, reports, browser  (gitignored)
+```
+
+## State of the mathematics
+
+The cards record the all-`n` theorems (`res/r-le-4`, `res/three-roots`, `res/two-root-rigidity`,
+`res/frobenius-descent`), the completed degree-20 six-root and degree-24 partial exclusions, the
+complete degree-35 five-term map, the PH/IA reduction with its accepted scopes, and the bibliography
+with provenance. The nearest literature neighbours are recorded, including two items that overlap
+this work and are marked as leads, not evidence.
+
+Open fronts: `build/where-to-look.md`. Plan: `db/plan/attack-plan.md`.
+
+## Licence and citation
+
+MIT for the code, CC BY 4.0 for the cards. See [LICENSE](LICENSE) and [CITATION.bib](CITATION.bib).

@@ -2,6 +2,7 @@
 *.jl.cov
 *.jl.mem
 /Manifest.toml
-/docs/build/
-lib/CAFamilies/Manifest.toml
 /docs/Manifest.toml
+/docs/build/
+build/
+.scratch/

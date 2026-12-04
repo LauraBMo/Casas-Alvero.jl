@@ -12,12 +12,13 @@ cafam — the Casas–Alvero family database
   cafam graph <id> [--depth N] [--up]            local neighbourhood of a card
   cafam path <id-a> <id-b>                       shortest relation path between two cards
   cafam new <kind> <slug> [--title T]            create a card from the template
+  cafam sync [--runs DIR]                        regenerate data/reports.tsv from a run tree
   cafam visuals                                  redraw docs/img/*.png
   cafam export dot|mmd|json|html [--out FILE]    export the graph or the browser
   cafam ls [--kind K] [--status S]               one line per card
 """
 
-root_default() = normpath(joinpath(dirname(pathof(CAFamilies)), ".."))
+root_default() = normpath(joinpath(@__DIR__, ".."))
 
 function _opt(args, name, default = nothing)
     i = findfirst(==(name), args)
@@ -85,8 +86,16 @@ function cmd_build(args)
     write_coverage(d, joinpath(b, "coverage.md"))
     write_bibliography(d, joinpath(b, "bibliography.md"))
     write_visuals(d, joinpath(root, "docs", "img"))
+    # The documentation site can only serve files under docs/src/, so the browser and the
+    # figures are mirrored there. One command keeps the whole site in step.
+    site = joinpath(root, "docs", "src")
+    write_html(d, joinpath(site, "families.html"))
+    mkpath(joinpath(site, "img"))
+    for f in ("containment-tree.png", "card-anatomy.png", "card-matrix.png")
+        cp(joinpath(root, "docs", "img", f), joinpath(site, "img", f); force = true)
+    end
     write_html(d, joinpath(b, "html", "index.html"))
-    println("built $(length(d.cards)) cards → build/{index.json,graph.json,graph.dot,graph.mmd,INDEX.md,where-to-look.md,coverage.md,bibliography.md,html/index.html}")
+    println("built $(length(d.cards)) cards → build/ (index, graph, reports, browser) and docs/ (figures, families.html)")
     return 0
 end
 
@@ -281,6 +290,23 @@ Status: **$status**. One paragraph saying exactly what this card is and what its
     return 0
 end
 
+function cmd_sync(args)
+    d = load_db(_root(args))
+    runs = _opt(args, "--runs", nothing)
+    res = sync!(d; runs = runs)
+    println("inventory: $(res.rows) rows → $(res.path)")
+    println("cited by cards: $(res.cited) / $(res.rows)")
+    if isempty(res.uncited)
+        println("every report is cited")
+    else
+        println("uncited ($(length(res.uncited))) — card them or list them in res/superseded-reports:")
+        for id in res.uncited
+            println("  ", id)
+        end
+    end
+    return isempty(res.uncited) ? 0 : 0
+end
+
 function cmd_visuals(args)
     d = load_db(_root(args))
     ok = write_visuals(d, joinpath(_root(args), "docs", "img"))
@@ -322,6 +348,7 @@ function main(argv = ARGS)
         cmd == "new" && return cmd_new(args)
         cmd == "export" && return cmd_export(args)
         cmd == "visuals" && return cmd_visuals(args)
+        cmd == "sync" && return cmd_sync(args)
         cmd in ("help", "-h", "--help") && (print(USAGE); return 0)
         println(stderr, "unknown command `$cmd`"); print(USAGE); return 2
     catch e

@@ -10,6 +10,9 @@ swarm: [smwz8cmie/m5]
 created: 2026-12-02
 updated: 2026-12-02
 evidence:
+  - path: checks/n5-1-5-centroid/verify_case2.py
+    cmd: "cd checks/n5-1-5-centroid && ./run.sh"
+    status: pass
   - path: ../results/ca-r5-centroid/README.md
     external: true
     cmd: "python3 verify_case2.py"

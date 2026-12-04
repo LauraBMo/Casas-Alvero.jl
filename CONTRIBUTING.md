@@ -30,6 +30,31 @@ Checklist:
 6. **Never upgrade a status beyond what the evidence says.** `modular` is not `proved`;
    `partial` is not `excluded`; "a computation suggests" is not a theorem.
 
+## Adding a check (the code behind a claim)
+
+A check is a directory under `checks/` with a `run.sh`, a `README.md` saying what it proves and how
+long it takes, and the script plus any data it needs. Then cite it from the card:
+
+```yaml
+evidence:
+  - path: checks/my-check/verify.py
+    cmd: "cd checks/my-check && ./run.sh"
+    status: pass            # pass | fail | skip | na | unknown
+```
+
+Rules: `run.sh` exits non-zero on failure; exact arithmetic for theorem-bearing work; if it takes
+longer than a couple of minutes, say so in the README and record one output file — CI does not run
+`checks/`, only `Pkg.test()`.
+
+## Review checklist for a card someone else wrote
+
+1. Does the id equal the path? (`cafam check` enforces it.)
+2. Is the `status` the weakest one the evidence supports?
+3. Does the body state the **scope** — degrees, characteristic, witness shape, support?
+4. Is the evidence a path you can open, with a `cmd` you could run?
+5. Is there a `distinct_from` edge with a note for the nearest look-alike statement?
+6. If the card supersedes another, is the older one still there, marked?
+
 ## Reading discipline (the expensive lessons)
 
 * An obstruction is not a counterexample; a defect in a written proof does not refute the claim.

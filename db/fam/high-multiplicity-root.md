@@ -14,6 +14,9 @@ swarm: [smwz3dkrn/m8]
 created: 2026-12-02
 updated: 2026-12-02
 evidence:
+  - path: checks/r-le-4/verify.py
+    cmd: "cd checks/r-le-4 && ./run.sh"
+    status: pass
   - path: ../results/r-le-4-proof/proof.md
     external: true
 ---

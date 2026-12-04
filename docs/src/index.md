@@ -2,31 +2,26 @@
 CurrentModule = CasasAlvero
 ```
 
-# CasasAlvero
+# Casas–Alvero family database
 
-Tools for the Casas–Alvero problem, and access to the family database in `lib/CAFamilies`.
+A card database of the families of polynomials examined in the Casas–Alvero problem: one markdown
+file per family, with the results that settle it, the methods that failed, the literature and the
+open fronts — plus the code that backs the claims. Nothing here proves or disproves the conjecture;
+what it does is make the state of the search checkable.
 
-```julia
-using CasasAlvero
-hasse_derivatives([1, -2, 1])      # (x-1)^2 : H_0, H_1, H_2
-is_pure_power([-8, 12, -6, 1])     # (x-2)^3
-families_summary()                 # card counts by kind
-```
+**182 cards** · 45 families · 96 results · 9 methods · 17 references · 7 strata · 5 questions ·
+1 plan · 206 run reports, each cited by a card or listed in the superseded ledger.
 
-## Family database
+## Browse
 
-`lib/CAFamilies` records the families of polynomials examined in this project: 182 cards
-(45 families, 96 results, 9 methods, 17 references, 7 strata, 5 questions, 1 plan), typed
-relations between them, and a citation for every one of the 206 run reports behind them.
-
-**[Open the interactive browser →](families.html)** — search by id, title or status, click
-through the `part_of` / `settled_by` / `distinct_from` edges, and see each card's local
-neighbourhood. One self-contained HTML file: no server, no network, no tracking.
+**[Open the interactive browser →](families.html)** — search by id, title or status, click through
+`part_of` / `settled_by` / `distinct_from` edges, and see each card's local neighbourhood. One
+self-contained HTML file: no server, no network, no tracking.
 
 ![Containment tree](img/containment-tree.png)
 
-*Every family placed under its stratum, coloured by status: green excluded, amber partial,
-red open, grey closed.*
+*Every family placed under its stratum, coloured by status: green excluded, amber partial, red open,
+grey closed.*
 
 ![Kind × status](img/card-matrix.png)
 
@@ -37,22 +32,24 @@ red open, grey closed.*
 
 *One card and its typed neighbourhood — the figure that explains the schema better than prose does.*
 
+## Read the cards as files
+
+`db/` is an Obsidian vault: open it as the vault root and `[[fam/x]]` links, backlinks and graph view
+work with no plugin. Every card's front matter is documented in `SCHEMA.md`, the workflow in
+`CONTRIBUTING.md`, and the command line is:
+
+```bash
+bin/cafam check      # 26 rules; errors mean the database is inconsistent
+bin/cafam open       # open fronts, ranked by degree
+bin/cafam build      # regenerate build/, the figures and the browser
+bin/cafam sync       # regenerate data/reports.tsv from the project's run tree
+```
+
+## The API
+
 ```@index
 ```
 
 ```@autodocs
 Modules = [CasasAlvero]
 ```
-
-## Optional extensions
-
-Four exported functions only have methods when the optional packages are loaded:
-
-| function | needs |
-|---|---|
-| `grad`, `grad!` | `Nemo` |
-| `to_hc`, `max_coeff` | `Nemo` and `HomotopyContinuation` |
-
-They are declared here as generic functions with their docstrings, and implemented in
-`ext/CasasAlveroNemoExt.jl` and `ext/CasasAlveroHCExt.jl`. `@autodocs` cannot list the
-extension modules because they are not loaded in a plain `using CasasAlvero` session.
