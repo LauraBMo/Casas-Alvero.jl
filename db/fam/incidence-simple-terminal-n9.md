@@ -21,6 +21,6 @@ with $0,z,c$ distinct and $R(0)R(z)R(c)\ne0$, assign the ten orders $n-1,\ldots,
 order $2$ to the simple terminal $c$.
 
 This configuration is impossible in characteristic zero for every integer $a,b$ in the stated range,
-with repeated and nonreal residual roots allowed. Combined with the preceding classes, the next
-uncertified residual degree on this particular line is $N=10$. No all-$N$ induction or general CA
-statement follows.
+with repeated and nonreal residual roots allowed. The same construction subsequently closed
+[[fam/incidence-simple-terminal-n10]], so residual degree $N=11$ is now the next uncertified member
+on this particular line. No all-$N$ induction or general Casas–Alvero statement follows.
