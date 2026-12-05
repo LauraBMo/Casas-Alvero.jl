@@ -23,7 +23,7 @@ digraph containment {
   "fam/algebraic-split-cofactor-cases" [label="algebraic-split-cofactor-cases\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/component-open-binary-n6" [label="component-open-binary-n6\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/free-split-clusters" [label="free-split-clusters\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
-  "fam/incidence-equal-quadratic-block" [label="incidence-equal-quadratic-block\n[partial]" fillcolor="#fff6e0" color="#1f6feb" fontcolor="#1f2328"];
+  "fam/incidence-equal-quadratic-block" [label="incidence-equal-quadratic-block\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-five-root-n1" [label="incidence-five-root-n1\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h4-omitted-slot" [label="incidence-h4-omitted-slot\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-mixed-centre-n2" [label="incidence-mixed-centre-n2\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
