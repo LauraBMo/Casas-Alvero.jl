@@ -20,6 +20,7 @@ digraph containment {
   "strat/prime-power" [label="prime-power\n[closed]" fillcolor="#eef2f5" color="#8c8c8c" fontcolor="#1f2328"];
   "strat/small-n" [label="small-n\n[closed]" fillcolor="#eef2f5" color="#8c8c8c" fontcolor="#1f2328"];
   "q/hypothesis-l" [label="hypothesis-l\n[open]" fillcolor="#fdeceb" color="#cf222e" fontcolor="#1f2328"];
+  "fam/algebraic-split-cofactor-cases" [label="algebraic-split-cofactor-cases\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/component-open-binary-n6" [label="component-open-binary-n6\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/free-split-clusters" [label="free-split-clusters\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-equal-quadratic-block" [label="incidence-equal-quadratic-block\n[partial]" fillcolor="#fff6e0" color="#1f6feb" fontcolor="#1f2328"];
@@ -82,6 +83,7 @@ digraph containment {
     "fam/near-miss-x1-34" [label="near-miss-x1-34\n[near-miss]" fillcolor="#f3ecff" color="#1f6feb" fontcolor="#1f2328"];
     "fam/real-rooted" [label="real-rooted\n[partial]" fillcolor="#fff6e0" color="#1f6feb" fontcolor="#1f2328"];
   }
+  "fam/algebraic-split-cofactor-cases" -> "fam/word-universe";
   "fam/at-most-3-roots" -> "q/casas-alvero";
   "fam/component-open-binary-n6" -> "fam/word-universe";
   "fam/free-split-clusters" -> "fam/word-universe";
