@@ -43,28 +43,43 @@
 
 
 
-using Revise
-using CasasAlvero
-const CA = CasasAlvero
+# wlog:
+# We assume our poly P monic: A5=1 (dehomog.)
+# Shearing a root with its 1st derivative means having a double root.
+# We assume it is at zero: A0=A1=0 (via linear change of coordinates).
 
-using HomotopyContinuation#, Nemo
-const HC = HomotopyContinuation
+d = 5
+I = 2:(d-1)
+S, A = PolynomialRing(Nemo.QQ, ["A$i" for i in I])
+R, x = PolynomialRing(S, "x");
 
-d = 5; I = 2:(d-1);
-hc_vars = [HC.Variable(:A, i) for i in I]
-hc_res = CA.HCresultants(d, hc_vars)
+
+P = x^d + sum([A[i-1]*x^i for i in I])
+# resultant(P, derivative(P)) == discriminant(P) ## true
+
+# Now, we have d-2 letters A2,..,A(d-1)
+# AND d-2 derivatives P^(2),...,P^(d-1) for resultants
+# polys = grad(P)
+
+res = [begin
+           q = resultant(P, p)
+           q//content(q)
+       end
+       for p in grad(P)[I]]
+
+hcVars = [HC.Variable(:A, i-2) for i in I]
+hcres = map(r -> NemoToHC!(0, r, hcVars), res)
+maxcff = map(p -> max_coeff(p, hcVars), hcres)
+hcres = expand.(hcres./maxcff)
+
 
 # sols = HC.solve(hcres)
-F = System(hc_res; variables = hc_vars)
-sols = [HC.solve(F;
+F = System(hcres; variables = hcVars)
+sols = HC.solve(F;
                 start_system = :total_degree,
-                show_progress = false,
-                # only_torus = false,
-                # threading = false,
-                ) for _ in 1:100];
+                only_torus=false,
+                threading = false)
 
-count(!isempty, map(s-> solutions(s; only_nonsingular = false), sols))
-count(>(0), map(s-> nsolutions(s; only_nonsingular = false), sols))
 
 v = solutions(sols; only_nonsingular = false)
 ################ For d=5
@@ -106,17 +121,4 @@ v = solutions(sols; only_nonsingular = false)
 # • 16807 paths tracked
 # • 0 non-singular solutions (0 real)
 # • random_seed: 0x53ec4f83
-# • start_system: :polyhedral
-
-################ For d=7
-# Tracking 262144 paths... 100%|████████████████████████████████████████| Time: 0:16:36
-#   # paths tracked:                  262144
-#   # non-singular solutions (real):  0 (0)
-#   # singular endpoints (real):      0 (0)
-#   # total solutions (real):         0 (0)
-# Result with 0 solutions
-# =======================
-# • 262144 paths tracked
-# • 0 non-singular solutions (0 real)
-# • random_seed: 0xe3873832
 # • start_system: :polyhedral

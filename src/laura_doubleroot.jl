@@ -76,7 +76,7 @@ v = solutions(sols; only_nonsingular = false)
 # • random_seed: 0x53ec4f83
 # • start_system: :polyhedral
 
-################ For d=7
+################ For d=8
 # Tracking 262144 paths... 100%|████████████████████████████████████████| Time: 0:16:36
 #   # paths tracked:                  262144
 #   # non-singular solutions (real):  0 (0)

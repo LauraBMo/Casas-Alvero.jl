@@ -11,12 +11,118 @@ Let's call $R_i = Res_x(P, P^{(i)})$ the resultant of $P$ and its $i$ th derivat
 * Packages
 
 #+begin_src julia :results output
-using HomotopyContinuation#, Nemo
-const HC = HomotopyContinuation
+# using Nemo
+import HomotopyContinuation as HC
 
 using Revise
-using CasasAlvero
-const CA = CasasAlvero
+import CasasAlvero as CA
+#+end_src
+* Checking package
+
+#+begin_src julia
+p = rand(ComplexF64, 11)
+q = rand(Float64, 17)
+
+S = CA.Sylvester_matrix(p, q)
+B = CA.Bezout_matrix(p, q)
+#+end_src
+
+* Counter-example
+** Chebychev
+
+#+begin_src julia
+using Polynomials
+using Statistics
+
+I(n) = 3:(n-1)
+
+linearpart(P) = Polynomial(coeffs(P)[1:2])
+
+make_doubleroot(P) = P - linearpart(P)
+make_monic(P) = inv(last(coeffs(P)))*P
+normalize(P) = inv(median(abs.(coeffs(P))))*P
+
+add_doubleroot(P) = Polynomial(append!(zeros(eltype(P), 2), coeffs(P)))
+
+function set_Chebyshev(P)
+    Pout = convert(Polynomial, P)
+    Pout = make_doubleroot(Pout)
+    println(Pout)
+    Pout = convert(ChebyshevT, Pout)
+    println(Pout)
+    Pout = normalize(Pout)
+    println(Pout)
+    return
+end
+
+function _derivative(poly, n)
+    out = poly[(begin+n):end]
+    coeffs = [prod((n+i-1):-1:i) for i in 1:length(out)]
+    return coeffs.*out
+end
+
+
+function loss(P; roots)
+    map(I(degree(P))) do Q
+        minimum(P, roots(Q))
+    end
+    sigma = Statistics.std()
+end
+
+Polynomials.evalpoly(x, P::ChebyshevT{T}) where T = Polynomials.evalpoly(x, P, false)
+x = variable()
+
+Base.:+(x::T, A::Matrix{T}) where T = x*I + A
+Base.:-(x::T, A::Matrix{T}) where T = (-x)*I + A
+
+x = [0 1; 0 0]
+evalpoly(x, C, false)
+
+function zeros_lastone(::Type{T}, n) where T
+    out = zeros(T, n)
+    out[n] = one(T)
+    return out
+end
+zeros_lastone(n) = zeros_lastone(Int, n)
+
+function U(n)
+    init = iseven(n) ? 0 : 1
+    I = init:2:n
+    return 2*sum(T.(I)) - (1 - init)
+end
+
+
+T(n) = ChebyshevT(zeros_lastone(n+1))
+
+p = T(5)
+
+F(n) = T(n)(x/2)
+
+p = F(20)
+p = T(8) + 1
+
+intol(x, A; kwargs...) = any(a -> isapprox(a, x; kwargs...), A)
+
+function intersectol(f::Function, A::AbstractArray{T}, B::AbstractArray{T}; kwarg...) where T
+    out = T[]
+    for a in A
+        b = f(a)
+        if intol(b, B; kwarg...)
+            push!(out, a)
+        end
+    end
+    return out
+end
+intersectol(f::Function, A, B; kwarg...) = intersectol(f, promote(A, B)...; kwarg...)
+intersectol(A, B; kwarg...) = intersectol(identity, A, B; kwarg...)
+
+function exist_commonroot(p, n, _roots; kwargs...)
+    q = Polynomials.derivative(p, n)
+    return intersectol(_roots(p), _roots(q); kwargs...)
+end
+
+# L(n) =  x -> 2*T(n)(x/2)
+
 #+end_src
 
 * P monic
@@ -253,7 +359,6 @@ solutions(sol; only_nonsingular=false)
 # F = System(hc_res; variables=hc_vars);
 #+end_src
 
-
 **** Case: d=8
 
 #+begin_src julia :results output
@@ -308,6 +413,127 @@ _solve(12;
        # only_torus = false,
        # threading = false,
        )
+#+end_src
+* Numeric resultant
+
+#+begin_src julia
+
+#+end_src
+* Homogeneos resultants (same degree)
+
+#+begin_src julia
+HC.@var a[1:50], b[1:50]
+
+mm = grad_discriminant(a[1:10])
+mm[1]
+
+using Nemo
+
+
+#+end_src
+
+* Low degree 5
+#+begin_src julia
+# using Nemo
+# d = 5
+# S, A = PolynomialRing(Nemo.QQ, ["A$i" for i in 0:d])
+# R, x = PolynomialRing(S, "x");
+# P = sum([A[i+1]*x^i for i in 0:d])
+# resultant(P, derivative(P)) == A[d+1]*discriminant(P) ## true
+
+
+
+using Revise
+import CasasAlvero as CA
+
+import HomotopyContinuation as HC
+
+d = 5; I = 2:(d-1);
+hc_vars = [HC.Variable(:A, i) for i in I]
+hc_res = CA.HCresultants(d, hc_vars)
+
+# sols = HC.solve(hcres)
+F = System(hc_res; variables = hc_vars)
+sols = [HC.solve(F;
+                start_system = :total_degree,
+                show_progress = false,
+                # only_torus = false,
+                # threading = false,
+                ) for _ in 1:100];
+
+count(!isempty, map(s-> solutions(s; only_nonsingular = false), sols))
+count(>(0), map(s-> nsolutions(s; only_nonsingular = false), sols))
+
+v = solutions(sols; only_nonsingular = false)
+################ For d=5
+# Computing mixed cells... 8       Time: 0:00:00
+#   mixed_volume:  125
+# Tracking 125 paths... 100%|█████████████████████████████| Time: 0:00:11
+#   # paths tracked:                  125
+#   # non-singular solutions (real):  0 (0)
+#   # singular endpoints (real):      0 (0)
+#   # total solutions (real):         0 (0)
+# Result with 0 solutions
+# =======================
+# • 125 paths tracked
+# • 0 non-singular solutions (0 real)
+# • random_seed: 0x9b1c09a4
+# • start_system: :polyhedral
+
+################ For d=6
+# Tracking 1296 paths... 100%|████████████████████████████| Time: 0:00:05
+#   # paths tracked:                  1296
+#   # non-singular solutions (real):  0 (0)
+#   # singular endpoints (real):      0 (0)
+#   # total solutions (real):         0 (0)
+# Result with 0 solutions
+# =======================
+# • 1296 paths tracked
+# • 0 non-singular solutions (0 real)
+# • random_seed: 0x9db4007d
+# • start_system: :polyhedral
+
+################ For d=7
+# Tracking 16807 paths... 100%|███████████████████████████| Time: 0:01:05
+#   # paths tracked:                  16807
+#   # non-singular solutions (real):  0 (0)
+#   # singular endpoints (real):      0 (0)
+#   # total solutions (real):         0 (0)
+# Result with 0 solutions
+# =======================
+# • 16807 paths tracked
+# • 0 non-singular solutions (0 real)
+# • random_seed: 0x53ec4f83
+# • start_system: :polyhedral
+
+################ For d=7
+# Tracking 262144 paths... 100%|████████████████████████████████████████| Time: 0:16:36
+#   # paths tracked:                  262144
+#   # non-singular solutions (real):  0 (0)
+#   # singular endpoints (real):      0 (0)
+#   # total solutions (real):         0 (0)
+# Result with 0 solutions
+# =======================
+# • 262144 paths tracked
+# • 0 non-singular solutions (0 real)
+# • random_seed: 0xe3873832
+# • start_system: :polyhedral
+#+end_src
+* Nemo solve resultant
+
+#+begin_src julia
+using Nemo
+RR = RealField
+CC = ComplexField()
+
+IM = onei(CC)
+
+n = 10
+C1, a = polynomial_ring(CC, ["a$i" for i in 0:n])
+C2, b = polynomial_ring(CC, ["b$i" for i in 0:(n-1)])
+
+
+
 #+end_src
 
 * Strategy to prove it

@@ -1,57 +1,21 @@
-LIB "resolve.lib"; // blowup;
-LIB "matrix.lib"; // symmatricPower
-LIB "primdec.lib"; // primdecGZT
-LIB "numerAlg.lib"; // Equal
-LIB "ncalg.lib";
-LIB "poly.lib";
-LIB "sing.lib";
-LIB "latex.lib"; // texobj("",f);texpoly("",f);
-LIB "standard.lib";
-LIB "sing.lib"; //slocus (singular locus)
 
-proc list_resultants (poly P, poly x)
-{
-  poly Q = P;
-  // list Ders;
-  list Res;
-  for (int i=1; i<deg(P); i++)
-    {
-      Q = diff(Q,x);
-      Res = insert(Res, resultant(P,Q,x), size(Res));
-      // Ders = insert(Ders, Q);
-    };
-  return(Res);
-  // return(Res, Ders);
-}
-
-proc ith_diff (poly P, poly x, int I)
-{
-  poly Q = P;
-  for (int i=0; i<I; i++)
-    {
-      Q = diff(Q,x);
-    };
-  return(Q);
-}
-
-proc ith_resultant (poly P, poly x, int I)
-{
-  poly Q = ith_diff(P, x, I);
-  return(resultant(P,Q,x));
-}
+execute(read("sing_procs.sing"));
 
 int d = 7;
-ring R=32003, (A(0..d),x), dp;
+
+// ring R=(32003,A(0..d)) x, dp;
+
+
 // ring R=0, (A(1..(d-1)),x), dp;
 // ring R=(complex,30,j), (A(1..(d-1)),x), dp;
 
-// ring S=R, x, dp;
+// We want x as coefficient, since we want to work with the A's
+ring S=32003, x, dp;
+ring R=S, (A(2..(d-1))), dp;
 
-poly P = x^d;
-for (int i=1; i<d; i++)
-  {
-    P=P+A(i)*x^i;
-  };
+
+poly P=generic_monic_univar(x, d);
+
 
 // For this class of polys, i-th-resultant factorizes as:
 // A(i)^n*g_i(...) for some n and g_i.

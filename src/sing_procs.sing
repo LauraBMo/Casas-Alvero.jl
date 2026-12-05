@@ -1,0 +1,50 @@
+// LIB "resolve.lib"; // blowup;
+// LIB "matrix.lib"; // symmatricPower
+LIB "primdec.lib"; // primdecGZT
+// LIB "numerAlg.lib"; // Equal
+// LIB "ncalg.lib";
+// LIB "poly.lib";
+LIB "latex.lib"; // texobj("",f);texpoly("",f);
+LIB "standard.lib";
+// LIB "sing.lib"; //slocus (singular locus)
+
+proc general_discs (poly P, poly x)
+{
+  poly Q = P;
+  // list Ders;
+  list Res;
+  for (int i=1; i<deg(P); i++)
+    {
+      Q = diff(Q, x);
+      Res = insert(Res, resultant(P, Q, x), size(Res));
+      // Ders = insert(Ders, Q);
+    };
+  return(Res);
+  // return(Res, Ders);
+}
+
+proc diff_ith (poly P, poly x, int I)
+{
+  poly Q = P;
+  for (int i=0; i<I; i++)
+    {
+      Q = diff(Q, x);
+    };
+  return(Q);
+}
+
+proc general_disc_ith (poly P, poly x, int I)
+{
+  poly Q = diff_ith(P, x, I);
+  return(resultant(P, Q, x));
+}
+
+proc generic_monic_univar(poly x, int d)
+{
+  poly P = x^d;
+  for (int i=d-1; i>2; i--)
+    {
+      P=P+A(i)*x^i;
+    };
+  return(P);
+}

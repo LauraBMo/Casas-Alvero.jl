@@ -7,12 +7,25 @@ export sylvester_matrix
 # v,u vectors representing polynomials.
 # v = [a_0,..,a_d] <-> P = a_0+...+a_d*x^d.
 # Be careful: v[1] = a_0 and deg(P) = length(v)-1
-function sylvester_matrix(v::AbstractArray{T}, u::AbstractArray{T}) where T
-    if length(v) == 0 || length(u) == 0
-        return T[]
-    end
+#
+"""
+    Sylvester_matrix(p, q)
+
+Compute the Sylvester matrix of two polynomials p, q.
+
+Inputs: (vectors)
+- `p` - first polynomial
+- `q` - second polynomial
+
+Output: (matrix)
+- `M` - The Sylvester matrix
+"""
+function Sylvester_matrix(v::AbstractVector{T}, u::AbstractVector{T}) where T
     m = length(v) -1
     n = length(u) -1
+    if m < 0 || n < 0
+        return T[]
+    end
     M = zeros(T, m+n, m+n)
     for i = 1:n
         for j = m:-1:0
@@ -26,7 +39,36 @@ function sylvester_matrix(v::AbstractArray{T}, u::AbstractArray{T}) where T
     end
     return M
 end
-sylvester_matrix(v::AbstractArray, u::AbstractArray) = sylvester_matrix(promote(v, u)...)
+sylvester_matrix(v, u) = sylvester_matrix(promote(v, u)...)
+
+"""
+    Bezout_matrix(p, q)
+
+Compute the Bezout matrix of two polynomials p, q.
+
+Inputs: (vectors)
+- `p` - first polynomial
+- `q` - second polynomial
+
+Output: (matrix)
+- `M` - The Bezout matrix
+"""
+function Bezout_matrix(p::AbstractVector{T}, q::AbstractVector{T}) where T
+    deg_p = length(p) -1
+    deg_q = length(q) -1
+    n = max(deg_p, deg_q)
+    M = zeros(T, n, n)
+    for i in 1:n
+        for j in 1:n
+            M[i, j] = sum(
+                p[j + k + 1] * q[i - k] -
+                q[j + k + 1] * p[i - k] for k in 0:min(i - 1, n - j)
+            )
+        end
+    end
+    return M
+end
+Bezout_matrix(p, q) = Bezout_matrix(promote(p,q)...)
 
 # From
 # https://github.com/fieker/Nemo-wbhart.jl/blob/c1b60788968046826ab4eaa9562b3185812e7833/src/generic/Poly.jl#L1816
