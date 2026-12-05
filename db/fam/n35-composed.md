@@ -10,12 +10,9 @@ rel:
   - [part_of, strat/n35]
   - [settled_by, res/n35-composed]
 refs: [ref/chellali-salinier-2012]
-swarm: [smx66i14v/m5]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m5/composed_solution/proof.md
-    external: true
 ---
 
 # Composed shapes in degree 35

@@ -7,7 +7,8 @@ tags: [prime-power, p-adic, closed-degrees]
 rel:
   - [uses, meth/frobenius-char-p]
 refs: []
-swarm: []
+url: "https://arxiv.org/abs/math/0605090"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

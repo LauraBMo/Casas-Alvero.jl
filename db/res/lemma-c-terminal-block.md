@@ -7,12 +7,9 @@ tags: [proved, lemma, terminal-block, unit-mod-n]
 rel:
   - [part_of, q/hypothesis-l]
 refs: []
-swarm: [smx5zryug/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5zryug/m4/terminal_block_mod_n.md
-    external: true
 ---
 
 # Lemma C

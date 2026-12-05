@@ -7,12 +7,12 @@ tags: [proved, frobenius, descent, degree-invariance, char-p]
 rel:
   - [uses, meth/frobenius-char-p]
 refs: [ref/ghosh-2024-dimension]
-swarm: [smwzlog9n/m1]
+links:
+  - title: "von Bothmer et al."
+    url: "https://arxiv.org/abs/math/0605090"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzlog9n/m1/prime_power_descent.md
-    external: true
 ---
 
 # Degree descent
@@ -24,8 +24,8 @@ associated weighted projective schemes and the resultant regular-sequence assert
 Two consequences that matter:
 
 * a characteristic-zero failure in degree $N$ forces a failure in degree $N/p^{v_p(N)}$ in
-  characteristic $p$, for every $p\mid N$ — so a char-$p$ counterexample is never *evidence* for a
-  char-0 one, it is evidence that the char-0 degree is divisible;
+ characteristic $p$, for every $p\mid N$ — so a char-$p$ counterexample is never *evidence* for a
+ char-0 one, it is evidence that the char-0 degree is divisible;
 * the degree-invariance statement used in Ghosh's v4 is independently verified here.
 
 Stronger than a prime-power test: it is a two-way reduction, not just "$p^k$ is settled".

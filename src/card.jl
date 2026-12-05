@@ -31,8 +31,8 @@ const STRONG_STATUSES = Dict(
 
 const REQUIRED_KEYS = ("id", "title", "kind", "status")
 const SCHEMA_KEYS = Set([
-    "id", "title", "kind", "status", "tags", "rel", "evidence", "refs", "swarm",
-    "created", "updated", "note", "degree", "characteristic",
+    "id", "title", "kind", "status", "tags", "rel", "evidence", "refs", "support",
+    "created", "updated", "note", "degree", "characteristic", "url", "links",
 ])
 
 # (domain kinds, range kinds, description)
@@ -69,9 +69,11 @@ struct Card
     status::String
     tags::Vector{String}
     rel::Vector{Tuple{String,String,String}}   # (relation, target id, note)
-    evidence::Vector{Dict{String,Any}}
+    evidence::Vector{Dict{String,Any}}         # in-repo artifacts (checks/…)
     refs::Vector{String}
-    swarm::Vector{String}                # "swarm/member" citations into data/reports.json
+    support::String                            # "code" | "text" | "none"
+    url::String                                # reference cards: canonical link
+    links::Vector{Tuple{String,String}}        # (title, url), any card
     extra::Dict{String,Any}
     body::String
 end
@@ -96,6 +98,21 @@ function _rel(v, path)
             throw(ArgumentError("$path: `rel` entries must be strings"))
         note = length(item) == 3 ? String(item[3]) : ""
         push!(out, (String(item[1]), String(item[2]), note))
+    end
+    return out
+end
+
+function _links(v, path)
+    out = Tuple{String,String}[]
+    v === nothing && return out
+    v isa Vector{Any} || throw(ArgumentError("$path: `links` must be a list"))
+    for item in v
+        item isa Dict{String,Any} && haskey(item, "url") ||
+            throw(ArgumentError("$path: each `links` entry needs `url:` (and usually `title:`)"))
+        url = item["url"]
+        url isa AbstractString && startswith(url, "http") ||
+            throw(ArgumentError("$path: link url must start with http(s): $(repr(url))"))
+        push!(out, (String(get(item, "title", url)), String(url)))
     end
     return out
 end
@@ -127,7 +144,8 @@ function Card(relpath::AbstractString, text::AbstractString)
     end
     kind = String(fm["kind"])
     haskey(KIND_PREFIX, kind) || throw(ArgumentError("$relpath: unknown kind `$kind` (expected one of $(sort(collect(keys(KIND_PREFIX)))))"))
-    core = ("id", "title", "kind", "status", "tags", "rel", "evidence", "refs", "swarm")
+    core = ("id", "title", "kind", "status", "tags", "rel", "evidence", "refs",
+            "support", "url", "links")
     extra = Dict{String,Any}(k => v for (k, v) in fm if !(k in core))
     return Card(
         String(relpath), String(fm["id"]), String(fm["title"]), kind, String(fm["status"]),
@@ -135,7 +153,9 @@ function Card(relpath::AbstractString, text::AbstractString)
         _rel(get(fm, "rel", nothing), relpath),
         _evidence(get(fm, "evidence", nothing), relpath),
         _strings(get(fm, "refs", nothing), "refs", relpath),
-        _strings(get(fm, "swarm", nothing), "swarm", relpath),
+        get(fm, "support", "none") isa AbstractString ? String(get(fm, "support", "none")) : "none",
+        get(fm, "url", "") isa AbstractString ? String(get(fm, "url", "")) : "",
+        _links(get(fm, "links", nothing), relpath),
         extra, String(body),
     )
 end

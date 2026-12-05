@@ -6,17 +6,17 @@ status: proved
 tags: [proved, all-n, support, trinomial]
 rel: []
 refs: [ref/marashdeh-2026, ref/ipitchford-eight-term]
-swarm: [smwz3dkrn/m1]
+links:
+  - title: "Descent-set obstruction (two-element supports)"
+    url: "https://arxiv.org/abs/2608.14726"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwz3dkrn/m1/report.md
-    external: true
 ---
 
 # Trinomials
 
-**Theorem A** (`smwz3dkrn/m1`, version 2). Let $n\ge3$ and $f$ monic of degree $n$ with
+**Theorem A** (an audit, version 2). Let $n\ge3$ and $f$ monic of degree $n$ with
 $|\operatorname{supp}f|\le3$. If $f$ satisfies CA then $f=x^n$.
 
 Four support types are treated, including the positive-support case $x^n+Ax^j+Bx^l$ with $n>j>l\ge1$

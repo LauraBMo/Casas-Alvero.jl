@@ -7,7 +7,8 @@ tags: [groebner, maple, computational, degree-strata]
 rel:
   - [uses, meth/self-contained-elimination]
 refs: []
-swarm: []
+url: "https://zbmath.org/?q=ti%3ACasas-Alvero"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

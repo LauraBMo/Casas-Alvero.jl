@@ -7,12 +7,9 @@ tags: [proved, degree-20, reciprocal, six-roots]
 degree: 20
 rel: []
 refs: []
-swarm: [smx5jogvt/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5jogvt/m1/report.md
-    external: true
 ---
 
 # Reciprocal six-root configurations, degree 20

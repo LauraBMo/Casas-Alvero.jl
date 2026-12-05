@@ -20,11 +20,11 @@ Checklist:
    interesting) is a card only as `near-miss`/`counterexample`.
 2. **Say the scope in the body.** "Excluded in degree 35 for centred supports with all four
    coefficients nonzero" is a scope; "excluded" is not.
-3. **`evidence:` for anything strong.** Path to the report or artifact, `cmd:` if a command
-   regenerates the claim, `status:` how it went, `sha256:` if the artifact matters. Mark
-   `external: true` for material outside this repo (for example `.ultramath/`).
-4. **`swarm: [smx…/mN]`** for the run and member a claim comes from — the checker validates it
-   against `data/reports.tsv`.
+3. **`evidence:` for anything strong.** A path under `checks/`, `cmd:` if a command regenerates the
+   claim, `status:` how it went. Nothing outside this repository is cited: if the argument is only in
+   the card, say `support: text`.
+4. **`support:`** — `code` if a check in `checks/` runs the claim, `text` if the argument is in the
+   card, `none` if nothing here backs it (the browser shows this as a badge).
 5. **`rel:` in both directions where it matters.** The parent gets nothing; the child says
    `part_of`. If two cards look alike, add `distinct_from` **with the note** saying why.
 6. **Never upgrade a status beyond what the evidence says.** `modular` is not `proved`;
@@ -54,6 +54,8 @@ longer than a couple of minutes, say so in the README and record one output file
 4. Is the evidence a path you can open, with a `cmd` you could run?
 5. Is there a `distinct_from` edge with a note for the nearest look-alike statement?
 6. If the card supersedes another, is the older one still there, marked?
+7. Is `support:` honest — `code` only if the check exists, `none` if nothing backs it?
+8. Does every external claim have a `url:` or `links:` entry?
 
 ## Reading discipline (the expensive lessons)
 
@@ -66,11 +68,16 @@ longer than a couple of minutes, say so in the README and record one output file
 * A run reporting `solved` means *accepted reports*, not a proof of the conjecture.
 * A case that has been **superseded** is not progress: check `supersedes` edges before spending time.
 
-## Coverage
+## Adding links (the point of the database)
 
-`data/reports.tsv` is the inventory of every member report. `build/coverage.md` lists the reports no
-card cites. Folding one of those into a card is the highest-value routine contribution: it is how the
-database stays a description of the project rather than of one session.
+Every card should be one click from its sources:
+
+- reference cards: `url:` — the canonical link (arXiv, DOI, HAL, GitHub);
+- any card: `links:` — a list of `{title, url}` for anything else worth a click;
+- the card itself is always linked to its file on GitHub, and every `checks/` path links to the code.
+
+Check that a URL resolves before adding it (a 403 from a bot-blocking publisher is fine; a 404 is
+not). Keep the title short and say what the reader will find there.
 
 ## Hosting recommendation
 
@@ -83,6 +90,6 @@ database stays a description of the project rather than of one session.
   graph view, backlinks and search come for free.
 * Not recommended: a wiki (loses git history and typed edges), a database server (nothing here needs
   concurrency), or one giant file (defeats both Obsidian and `git diff`).
-* The `.ultramath/` runs stay out of the published repository: they are ~3 GB and partly private
-  working state. Cards cite them by path with `external: true`, so the claim is checkable inside the
-  project and honest about being absent outside it.
+* Nothing outside this repository is cited. Every claim is either backed by `checks/`, argued in the
+  card (`support: text`), or marked `support: none` — no dangling references to working directories
+  that a reader cannot open.

@@ -11,12 +11,9 @@ rel:
   - [part_of, fam/word-universe]
   - [blocked_by, res/n10-w5-full-face]
 refs: []
-swarm: [smx6aw35q/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6aw35q/m8/full_face_higher_prefix_obstruction.md
-    external: true
 ---
 
 # $n=10$, $w=5$

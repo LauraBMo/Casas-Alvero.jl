@@ -6,17 +6,9 @@ status: proved
 tags: [ia, shear, residue, sylvester, universal]
 rel: []
 refs: []
-swarm: [smx6aw35q/m5]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6aw35q/m5/universal_residue_sylvester_shear.md
-    external: true
-    sha256: 21d1f153072bed496f6dda8196780f98fbea7c4ab631290242ec9e212859ec4d
-  - path: ../.ultramath/smx6aw35q/m5/audit_interleavings.py
-    external: true
-    cmd: "python3 audit_interleavings.py"
-    status: pass
 ---
 
 # The global residue shear

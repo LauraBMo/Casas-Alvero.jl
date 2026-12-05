@@ -7,7 +7,7 @@ tags: [sturm, hurwitz, real-roots, failed-generalisation]
 rel:
   - [attacks, fam/real-rooted]
 refs: [ref/casas-alvero-2001]
-swarm: [smwz8cmie/m2, smx66i14v/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

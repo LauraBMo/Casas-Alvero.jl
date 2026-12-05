@@ -7,12 +7,9 @@ tags: [proved, near-miss, real-rooted, degree-35]
 degree: 35
 rel: []
 refs: []
-swarm: [smx66i14v/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m8/real_top_rungs.md
-    external: true
 ---
 
 # The sharp model

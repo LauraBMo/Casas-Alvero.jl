@@ -6,12 +6,9 @@ status: proved
 tags: [four-label, family, residue-comparison]
 rel: []
 refs: []
-swarm: [smx66vzbu/m7]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66vzbu/m7/preterminal_coordinate_ph.md
-    external: true
 ---
 
 # The $t$-family

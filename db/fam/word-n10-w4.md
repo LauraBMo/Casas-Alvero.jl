@@ -10,12 +10,9 @@ note: "Finite scans at n=10, w=4 are complete; do not repeat them — they do no
 rel:
   - [part_of, fam/word-universe]
 refs: []
-swarm: [smx6371uv/m1, smx66vzbu/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6371uv/m1/adversarial_strategy.md
-    external: true
 ---
 
 # $n=10$, $w=4$

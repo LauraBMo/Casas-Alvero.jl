@@ -7,12 +7,9 @@ tags: [obstruction, localisation, filtration, v2]
 rel:
   - [uses, res/local-global-gap]
 refs: [ref/ghosh-2025-conditional]
-swarm: [smwzlog9n/m5]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzlog9n/m5/actual_symmetric_contraction.md
-    external: true
 ---
 
 # Symmetric contraction

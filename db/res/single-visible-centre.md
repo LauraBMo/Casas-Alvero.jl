@@ -6,12 +6,9 @@ status: proved
 tags: [ph, ia, svc, infinite-family, full-tail-resultant]
 rel: []
 refs: []
-swarm: [smx6fojbb/m7]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m7/single_visible_centre_resultant.md
-    external: true
 ---
 
 # SVC: single visible centre

@@ -8,12 +8,9 @@ rel:
   - [part_of, q/universal-ia]
   - [uses, res/tower-identity-bank]
 refs: []
-swarm: [smwzlog9n/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzlog9n/m6/witness_free_cover.md
-    external: true
 ---
 
 # Witness-free cover

@@ -7,7 +7,12 @@ tags: [resultants, hasse, reformulation, char-0]
 rel:
   - [blocked_by, res/hypothesis-l-resultant]
 refs: [ref/castryck-2012, ref/ghosh-2024-dimension, ref/primer-resultants-2026, ref/schaub-spivakovsky-2025]
-swarm: [smwz3dkrn/m3, smx5kobrw/m4]
+links:
+  - title: "Castryck–Laterveer–Ounaïes"
+    url: "https://arxiv.org/abs/1208.5404"
+  - title: "A primer on resultants (2026)"
+    url: "https://doi.org/10.1007/s44425-026-00047-6"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

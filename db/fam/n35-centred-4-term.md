@@ -11,12 +11,9 @@ rel:
   - [part_of, fam/n35-support-5-term]
   - [settled_by, res/n35-centred-4-term]
 refs: [ref/marashdeh-2026]
-swarm: [smx66i14v/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m1/degree35_five_terms.md
-    external: true
 ---
 
 # Degree 35, centred, ≤4 terms

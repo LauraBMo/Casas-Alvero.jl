@@ -7,12 +7,14 @@ tags: [hypothesis-l, ghosh, resultants, open-frontier]
 rel:
   - [uses, res/hypothesis-l-resultant]
 refs: [ref/schaub-spivakovsky-2025, ref/schaub-spivakovsky-2024-badprimes]
-swarm: [smwzksze6/m1, smwzlog9n/m2]
+links:
+  - title: "Ghosh v3 (conditional)"
+    url: "https://arxiv.org/abs/2501.09272"
+  - title: "Bad primes, bounded"
+    url: "https://arxiv.org/abs/2411.13967"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzksze6/m1/hypothesis_L_resultant_audit.md
-    external: true
 ---
 
 # Hypothesis L

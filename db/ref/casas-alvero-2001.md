@@ -6,7 +6,8 @@ status: snippet-only
 tags: [origin, polar-germs, singularities]
 rel: []
 refs: []
-swarm: []
+url: "https://doi.org/10.1006/jabr.2000.8727"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

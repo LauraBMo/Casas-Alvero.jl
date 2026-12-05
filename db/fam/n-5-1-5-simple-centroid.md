@@ -9,7 +9,7 @@ note: "Complement of res/n5-1-5-centroid; finite Gröbner runs on a fraction of 
 rel:
   - [part_of, fam/n-5-1-5-centroid]
 refs: []
-swarm: [smwzkj38c/m1, smwzkj38c/m3]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 evidence: []
@@ -17,7 +17,7 @@ evidence: []
 
 # $(n-5,1^5)$, simple centroid
 
-The complement of the proved case. A dedicated four-member run (`smwzkj38c`) targeted exactly this
+The complement of the proved case. A dedicated four-member run (an audit) targeted exactly this
 and left only computation, no accepted theorem.
 
 Requirements for closure, from the checkpoint: an exact uniform-in-$n$ contradiction on the simple

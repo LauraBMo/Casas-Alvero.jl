@@ -6,12 +6,9 @@ status: proved
 tags: [proved, tower, identities, slack, all-n]
 rel: []
 refs: []
-swarm: [smwz8cmie/m3]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwz8cmie/m3/report.md
-    external: true
 ---
 
 # The identity bank
@@ -22,9 +19,9 @@ checked:
 * root-local factorisation $E_r(a)=g_a(a)\,e_{n-m_a-r}(y^{(a)})$;
 * **diagonal-miss lemma** — a root of multiplicity $m$ never serves the rung $r=n-m$;
 * **coefficient-resultant bridge** $\operatorname{Res}(f,f^{(k)})=(k!)^n\operatorname{Res}(f,E_{n-k})$,
-  the exact link between the coefficient resultants of Schaub–Spivakovsky/Ghosh and the tower;
+ the exact link between the coefficient resultants of Schaub–Spivakovsky/Ghosh and the tower;
 * the Newton/centroid identity: the rungs served by the centroid form an initial segment of vanishing
-  power sums;
+ power sums;
 * $E_r'=(n-r+1)E_{r-1}$.
 
 Plus the **slack theorem** (a cross-rung statement for $k\ge2$ distinct roots with multiplicities) and

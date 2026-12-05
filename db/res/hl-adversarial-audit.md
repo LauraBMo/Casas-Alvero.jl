@@ -8,12 +8,9 @@ rel:
   - [uses, res/hl-restricted-nonvanishing]
   - [uses, res/hl-restricted-barriers]
 refs: []
-swarm: [smx5gj71v/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5gj71v/m8/audit_report.md
-    external: true
 ---
 
 # The adversarial audit

@@ -7,14 +7,12 @@ tags: [hypothesis-l, resultants, equivalence, ghosh-audit]
 rel:
   - [part_of, q/hypothesis-l]
 refs: [ref/ghosh-2025-conditional]
-swarm: [smwzksze6/m1, smwzlog9n/m2, smx6aw35q/m3]
+links:
+  - title: "Schaub–Spivakovsky, same statement in print"
+    url: "https://arxiv.org/abs/2312.08742"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzksze6/m1/hypothesis_L_resultant_audit.md
-    external: true
-  - path: ../.ultramath/smwzlog9n/m2/hypothesis_L_vieta_reduction.md
-    external: true
 ---
 
 # Hypothesis L = a nonzero resultant

@@ -7,12 +7,9 @@ tags: [proved, all-n, five-roots, spread]
 rel:
   - [uses, res/tower-identity-bank]
 refs: []
-swarm: [smwz8cmie/m7]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwz8cmie/m7/report.md
-    external: true
 ---
 
 # Five roots, spread 6

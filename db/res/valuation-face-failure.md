@@ -8,12 +8,9 @@ rel:
   - [part_of, q/universal-ia]
   - [uses, res/frobenius-root-gap]
 refs: []
-swarm: [smx6fojbb/m3]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m3/valuation_face_obstruction.md
-    external: true
 ---
 
 # Valuation faces are not functorial

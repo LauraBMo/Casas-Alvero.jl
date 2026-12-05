@@ -7,12 +7,9 @@ tags: [obstruction, normal-form, box-basis, failure]
 rel:
   - [part_of, q/universal-ia]
 refs: []
-swarm: [smx6aw35q/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6aw35q/m6/triangular_normal_form_obstruction.md
-    external: true
 ---
 
 # Boxes do not travel

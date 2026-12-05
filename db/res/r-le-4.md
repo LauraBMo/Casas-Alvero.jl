@@ -7,19 +7,16 @@ tags: [proved, all-n, multiplicity, char-0]
 rel:
   - [uses, res/tower-identity-bank]
 refs: [ref/casas-alvero-2001]
-swarm: [smwz3dkrn/m6]
-created: 2026-12-02
-updated: 2026-12-02
+links:
+  - title: "Formal Conjectures: the general statement"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/CasasAlvero.lean"
+support: code
 evidence:
   - path: checks/r-le-4/verify.py
     cmd: "cd checks/r-le-4 && ./run.sh"
     status: pass
-  - path: ../results/r-le-4-proof/proof.md
-    external: true
-  - path: ../results/r-le-4-proof/verify.py
-    external: true
-    cmd: "python3 verify.py"
-    status: pass
+created: 2026-12-02
+updated: 2026-12-02
 ---
 
 # $R\le4$: multiplicity at least $n-4$ ⇒ pure power

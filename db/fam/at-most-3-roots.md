@@ -9,12 +9,9 @@ rel:
   - [part_of, q/casas-alvero]
   - [settled_by, res/three-roots]
 refs: [ref/marashdeh-2026]
-swarm: [smwz3dkrn/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwz3dkrn/m6/report.md
-    external: true
 ---
 
 # Three roots, every degree

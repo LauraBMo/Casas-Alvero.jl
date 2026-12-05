@@ -7,12 +7,9 @@ tags: [real-rooted, degree-35, modulus-bound, near-miss]
 degree: 35
 rel: []
 refs: []
-swarm: [smx66i14v/m8, smwz8cmie/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m8/real_top_rungs.md
-    external: true
 ---
 
 # Real-rooted degree 35

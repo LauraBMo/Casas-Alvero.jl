@@ -7,12 +7,9 @@ tags: [audit, hasse, multiplicities, incidence]
 rel:
   - [part_of, q/universal-ia]
 refs: []
-swarm: [smx6fojbb/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m8/hasse_multiplicity_audit.md
-    external: true
 ---
 
 # Hasse tableaux

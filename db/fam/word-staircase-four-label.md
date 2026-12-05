@@ -9,14 +9,9 @@ rel:
   - [part_of, fam/word-universe]
   - [settled_by, res/staircase-minor]
 refs: []
-swarm: [smx66vzbu/m1, smx66vzbu/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66vzbu/m1/staircase_uniform_ia.md
-    external: true
-    cmd: "python3 verify.py"
-    status: pass
 ---
 
 # The staircase

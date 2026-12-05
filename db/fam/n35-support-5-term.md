@@ -11,14 +11,9 @@ rel:
   - [reduces_to, fam/n35-centred-5-term]
   - [settled_by, res/ca35-five-term]
 refs: [ref/marashdeh-2026, ref/schaub-spivakovsky-2024-badprimes]
-swarm: [smx69iv9s/m5, smx66i14v/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx69iv9s/m5/SOLUTION.md
-    external: true
-  - path: ../.ultramath/smx66i14v/m1/degree35_five_terms.md
-    external: true
 ---
 
 # Degree 35, ≤5 terms — the headline sparsity result

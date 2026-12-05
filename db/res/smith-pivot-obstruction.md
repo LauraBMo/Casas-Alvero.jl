@@ -8,12 +8,9 @@ rel:
   - [part_of, q/universal-ia]
   - [uses, res/ia-cofactor-algebra]
 refs: []
-swarm: [smx6fojbb/m5]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m5/higher_dummy_smith_obstruction.md
-    external: true
 ---
 
 # The Smith obstruction

@@ -7,7 +7,8 @@ tags: [conditional, lojasiewicz, hypothesis-l, version-history]
 rel:
   - [uses, meth/associated-prime-avoidance]
 refs: []
-swarm: [smwzksze6/m1, smwzl31de/m2, smx5evpk7/m8]
+url: "https://arxiv.org/abs/2501.09272"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -26,8 +27,8 @@ Version history matters and is easy to get wrong:
 | v1, v2 | titled *Proof of the Casas-Alvero conjecture*; v2's abstract asserts the conjecture in all degrees |
 | v3 (current) | explicitly conditional; the hypothesis is not discharged globally |
 
-**Do not cite this as a proof of CA.** The project's audits (`smwzksze6`, `smwzl31de`,
-`smx5evpk7`) locate the gap in the Step/specialisation arguments and translate the missing input
+**Do not cite this as a proof of CA.** The project's audits (an audit, an audit,
+an audit) locate the gap in the Step/specialisation arguments and translate the missing input
 into the projective-resultant condition [[q/hypothesis-l]].
 
 **Provenance.** v3 metadata read 2026-12-02 from the arXiv API. The v2 title/abstract is from a

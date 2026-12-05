@@ -6,16 +6,9 @@ status: proved
 tags: [ph, lucas, artinian, every-characteristic, minor]
 rel: []
 refs: []
-swarm: [smx654l0p/m2, smx654l0p/m8, smx654l0p/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx654l0p/m2/lucas_dummy_minor.md
-    external: true
-    cmd: "python3 verify_lucas_dummy_minor.py"
-    status: pass
-  - path: ../.ultramath/smx654l0p/m6/adversarial_ph_restoration_audit.md
-    external: true
 ---
 
 # The Lucas-dummy theorem

@@ -6,12 +6,9 @@ status: proved
 tags: [collision, derivatives, regressions]
 rel: []
 refs: []
-swarm: [smx6371uv/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6371uv/m2/euler_jacobian_strategy.md
-    external: true
 ---
 
 # Lemma D

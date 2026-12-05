@@ -7,7 +7,8 @@ tags: [unrefereed, candidate, degree-20, sparsity]
 rel:
   - [uses, meth/self-contained-elimination]
 refs: []
-swarm: []
+url: "https://github.com/ipitchford/casas-alvero-eight-term"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

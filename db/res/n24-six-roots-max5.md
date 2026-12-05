@@ -7,12 +7,9 @@ tags: [proved, degree-24, six-roots, multiplicity]
 degree: 24
 rel: []
 refs: []
-swarm: [smx639h2f/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx639h2f/m8/report.md
-    external: true
 ---
 
 # Degree 24, six roots of multiplicity ≤5

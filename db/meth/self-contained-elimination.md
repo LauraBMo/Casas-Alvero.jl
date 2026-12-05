@@ -10,7 +10,10 @@ rel:
   - [attacks, q/n20-seven-roots]
   - [attacks, q/n24-six-roots]
 refs: [ref/diaz-toca-gonzalez-vega-2006]
-swarm: [smx6c29nz/m8, smx69iv9s/m5, smx5jogvt/m4]
+links:
+  - title: "Díaz-Toca–González-Vega via zbMATH"
+    url: "https://zbmath.org/?q=ti%3ACasas-Alvero"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -25,7 +28,7 @@ $$A_0=1,\qquad A_q=-\sum_{i<q}\binom{e_i}{e_q}A_i\theta_q^{e_i-e_q},$$
 which is just $H_{e_q}f(\theta_q)=0$ written triangularly ($\binom{e_i}{e_q}=0$ for $i>q$), plus the
 residual at each used root,
 
-$$F(u)=\frac{f(u)}{u^r}=\sum_i A_i u^{e_i-r}=0 .$$
+$$F(u)=\frac{f(u)}{u^r}=\sum_i A_i u^{e_i-r}=0.$$
 
 The recurrence is **integral and unique** — no pivot or rank alternative is hidden. Coefficient
 nonvanishing is deliberately dropped, which enlarges the system and is therefore valid for an

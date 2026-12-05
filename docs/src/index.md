@@ -42,7 +42,6 @@ work with no plugin. Every card's front matter is documented in `SCHEMA.md`, the
 bin/cafam check      # 26 rules; errors mean the database is inconsistent
 bin/cafam open       # open fronts, ranked by degree
 bin/cafam build      # regenerate build/, the figures and the browser
-bin/cafam sync       # regenerate data/reports.tsv from the project's run tree
 ```
 
 ## The API

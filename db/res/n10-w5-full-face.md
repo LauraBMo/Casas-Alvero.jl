@@ -7,12 +7,9 @@ tags: [modular, n10, full-face, colon, obstruction]
 degree: 10
 rel: []
 refs: []
-swarm: [smx6aw35q/m8, smx6dd6ll/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6aw35q/m8/full_face_higher_prefix_obstruction.md
-    external: true
 ---
 
 # The full-face higher-prefix obstruction

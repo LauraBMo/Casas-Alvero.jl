@@ -6,19 +6,13 @@ status: proved
 tags: [pattern, centroid, all-n]
 rel: []
 refs: []
-swarm: [smwz8cmie/m5]
-created: 2026-12-02
-updated: 2026-12-02
+support: code
 evidence:
   - path: checks/n5-1-5-centroid/verify_case2.py
     cmd: "cd checks/n5-1-5-centroid && ./run.sh"
     status: pass
-  - path: ../results/ca-r5-centroid/README.md
-    external: true
-    cmd: "python3 verify_case2.py"
-    status: pass
-  - path: ../results/ca-r5-centroid/verification-output.txt
-    external: true
+created: 2026-12-02
+updated: 2026-12-02
 ---
 
 # $(n-5,1^5)$, centroid case

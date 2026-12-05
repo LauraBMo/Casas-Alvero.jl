@@ -6,17 +6,14 @@ status: proved
 tags: [proved, all-n, root-count, three-roots]
 rel: []
 refs: []
-swarm: [smwz3dkrn/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwz3dkrn/m6/report.md
-    external: true
 ---
 
 # Three roots
 
-**Theorem A** of `smwz3dkrn/m6` (Proposition 3.1): a monic $f\in\mathbb C[x]$ with at most three
+**Theorem A** of an audit (Proposition 3.1): a monic $f\in\mathbb C[x]$ with at most three
 distinct roots satisfies CA only if it is a pure power.
 
 This is *not* a corollary of the $R\le4$ theorem: with three roots the multiplicity spread can be

@@ -9,12 +9,9 @@ rel:
   - [part_of, q/casas-alvero]
   - [settled_by, res/rung-falsifiers]
 refs: []
-swarm: [smwzj1uvn/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzj1uvn/m4/audit.md
-    external: true
 ---
 
 # $x^m(x^{n-m}-1)$

@@ -7,7 +7,8 @@ tags: [lean, formalisation, statement]
 rel:
   - [uses, meth/lean-formalisation]
 refs: []
-swarm: [smwz8cmie/m8]
+url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/CasasAlvero.lean"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -17,13 +18,13 @@ updated: 2026-12-02
 `google-deepmind/formal-conjectures`, file `FormalConjectures/Paper/CasasAlvero.lean`, read
 2026-12-02. It defines
 
-* `HasCasasAlveroProp P := ∀ i < P.natDegree, ¬ IsCoprime P (P.hasseDeriv i)`;
+* `HasCasasAlveroProp P:= ∀ i < P.natDegree, ¬ IsCoprime P (P.hasseDeriv i)`;
 * `HasCasasAlveroPropᵣ` (a shared *root* rather than a shared factor) and proves the two
-  equivalent over an algebraically closed field;
+ equivalent over an algebraically closed field;
 * `casas_alvero_conjecture`, tagged `@[category research open, AMS 12]`, `sorry`;
 * `casas_alvero.prime_power` and `casas_alvero.double_prime_power`, tagged solved, `sorry`;
 * `casas_alvero.positive_char_counterexample`, solved, with a formal proof contributed by
-  AlphaProof.
+ AlphaProof.
 
 Two things to note. First, the file's docstring still says "The conjecture is now claimed to be
 proven in this paper: Proof of the Casas-Alvero conjecture: Soham Ghosh" — that is the stale v1/v2

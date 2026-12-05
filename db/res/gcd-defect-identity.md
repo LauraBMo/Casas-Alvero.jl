@@ -6,21 +6,16 @@ status: proved
 tags: [gcd, defect, tower, identity]
 rel: []
 refs: []
-swarm: [smwzj1uvn/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzj1uvn/m2/proof.md
-    external: true
-    cmd: "python3 verify.py"
-    status: pass
 ---
 
 # The gcd defect identity
 
-With $D_r=\gcd(F,E_r)$ and $\delta_r=\#\{\alpha : 0<\operatorname{ord}_\alpha E_r\le\operatorname{ord}_\alpha F\}$,
+With $D_r=\gcd(F,E_r)$ and $\delta_r=\#\{\alpha: 0<\operatorname{ord}_\alpha E_r\le\operatorname{ord}_\alpha F\}$,
 
-$$\deg D_r-\deg\gcd(D_r,D_{r-1})=\delta_r .$$
+$$\deg D_r-\deg\gcd(D_r,D_{r-1})=\delta_r.$$
 
 Hence $D_r\mid D_{r-1}$ exactly when $\delta_r=0$. A compatibility identity between adjacent
 rungs — **not** a nesting theorem and not an induction. The same report proves root-factor deflation

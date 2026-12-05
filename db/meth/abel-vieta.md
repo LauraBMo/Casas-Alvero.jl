@@ -8,7 +8,10 @@ rel:
   - [uses, res/abel-newton-system]
   - [uses, res/divided-hasse]
 refs: [ref/abel-goncharov]
-swarm: [smx6fojbb/m1, smx6dd6ll/m8]
+links:
+  - title: "Yakubovich, Abel–Goncharov"
+    url: "https://arxiv.org/abs/1504.00274"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

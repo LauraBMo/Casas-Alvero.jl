@@ -9,7 +9,7 @@ note: "a=(X^{n−5},Y^3,0) closes only up to the Y^4 block; the next power is un
 rel:
   - [part_of, fam/word-universe]
 refs: []
-swarm: [smx66vzbu/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 evidence: []

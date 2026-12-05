@@ -7,14 +7,9 @@ tags: [proved, scoped, hypothesis-l, nonvanishing, words]
 rel:
   - [part_of, q/hypothesis-l]
 refs: []
-swarm: [smx5gj71v/m3, smx5gj71v/m4, smx5gj71v/m5, smx5jipjf/m2, smx5jipjf/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5gj71v/m3/prefix_CI_report.md
-    external: true
-  - path: ../.ultramath/smx5jipjf/m8/support_246_nonvanishing.md
-    external: true
 ---
 
 # What is proved about the restricted resultants
@@ -23,13 +18,11 @@ The honest positive ledger for the restricted Hypothesis-L forms. Each item is a
 family* of words for which the actual restricted projective resultant is proved nonzero in
 characteristic zero — not a general result:
 
-| family | source |
-|---|---|
-| every $n\ge4$ and every word with **at most two labels** | `smx5gj71v/m3` |
-| centred sparse words (explicit infinite family) | `smx5gj71v/m4` |
-| the valuation-barrier family (Theorem 1 of that note) | `smx5gj71v/m5` |
-| unequal-endpoint words, via the **three-label block invariant** and its torus primes | `smx5jipjf/m2` |
-| support $\{2,4,6\}$, all degrees | `smx5jipjf/m8` |
+- every $n\ge4$ and every word with **at most two labels**
+- centred sparse words (explicit infinite family)
+- the valuation-barrier family (Theorem 1 of that note)
+- unequal-endpoint words, via the **three-label block invariant** and its torus primes
+- support $\{2,4,6\}$, all degrees
 
 Two structural points worth keeping: the two-label case is the base of every induction attempted
 later, and the three-label invariant is the first place where unequal endpoints (not just support

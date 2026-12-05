@@ -8,7 +8,7 @@ degree: 24
 rel:
   - [part_of, q/casas-alvero]
 refs: []
-swarm: [smx639h2f/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 evidence: []

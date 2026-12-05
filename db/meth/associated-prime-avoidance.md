@@ -11,7 +11,7 @@ rel:
   - [attacks, fam/n35-six-terms]
   - [uses, res/terminal-resultant-factorization]
 refs: []
-swarm: [smx6371uv/m4, smx6aw35q/m5, smx6dd6ll/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -20,7 +20,7 @@ updated: 2026-12-02
 
 The gate [[q/universal-ia]] in its honest form:
 
-$$\forall a\ \forall \mathfrak p\in\operatorname{Ass}(A_a):\quad g_a\notin\mathfrak p .$$
+$$\forall a\ \forall \mathfrak p\in\operatorname{Ass}(A_a):\quad g_a\notin\mathfrak p.$$
 
 A comprehensive proof must handle embedded and nonreduced structure, collisions, coordinate faces,
 changing-centre interleavings, leading-degree drops and projective infinity — which is why

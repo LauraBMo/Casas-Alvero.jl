@@ -8,7 +8,10 @@ rel:
   - [uses, ref/formal-conjectures]
   - [uses, res/lean-core]
 refs: [ref/formal-conjectures]
-swarm: [smwz8cmie/m8]
+links:
+  - title: "Formal Conjectures: CasasAlvero.lean"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/CasasAlvero.lean"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

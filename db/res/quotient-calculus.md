@@ -7,14 +7,9 @@ tags: [proved, tower, induction, rigidity, calculus]
 rel:
   - [uses, res/tower-identity-bank]
 refs: []
-swarm: [smwziyhfz/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwziyhfz/m1/report.md
-    external: true
-    cmd: "python3 verify_all.py"
-    status: pass
 ---
 
 # Quotient calculus

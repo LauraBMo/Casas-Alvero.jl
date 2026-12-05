@@ -7,12 +7,9 @@ tags: [ia, ph, gate, associated-primes, closure-criteria]
 rel:
   - [part_of, q/universal-ia]
 refs: []
-swarm: [smx6dd6ll/m1, smx6dd6ll/m2, smx6dd6ll/m3, smx6dd6ll/m4, smx6dd6ll/m5, smx6dd6ll/m6, smx6dd6ll/m7, smx6dd6ll/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../results/universal-ia-closure.md
-    external: true
 ---
 
 # Universal IA: what the gate is
@@ -29,7 +26,7 @@ Four closure routes are on record: (A) associated-prime avoidance, (B) a genuine
 Macaulay minor, (C) a terminal-chart unit $1\in(P_a,g_a,y_c-1)$ or $C_a\neq0$, (D) an exact
 characteristic-zero counterexample.
 
-The eight `smx6dd6ll` reports each closed a scope: componentwise prime transport, a deep
+The eight an audit reports each closed a scope: componentwise prime transport, a deep
 $n=20$ bad fibre (rank loss at eleven primes, a 1,275-row minor of residue 39 at $p=43$), the
 lattice invariance $M_{\rho_i}=T_iM_g$ with $T_i\in GL(q,\mathbb Z)$, the reversed chart identity,
 the trace/Bézoutian rearrangement, primitive centre scaling, the pure-terminal criterion

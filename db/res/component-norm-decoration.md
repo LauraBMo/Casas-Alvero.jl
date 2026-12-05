@@ -8,12 +8,9 @@ rel:
   - [part_of, q/universal-ia]
   - [uses, res/relative-determinant-norm-law]
 refs: []
-swarm: [smx6fojbb/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m4/component_root_norm_obstruction.md
-    external: true
 ---
 
 # Decorations do not compose

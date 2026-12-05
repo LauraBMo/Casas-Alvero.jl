@@ -32,14 +32,17 @@ tags: [n35, support, sparse]      # optional, lowercase-dash
 rel:                              # optional, typed edges
   - [part_of, strat/n35]
   - [distinct_from, fam/x, "why the two must not be merged"]
-evidence:                         # optional (required for strong statuses)
-  - path: ../.ultramath/smx69iv9s/m5/SOLUTION.md
-    external: true                # the file is outside the published repo
-    cmd: "bash reproduce.sh"      # how to verify, if a command exists
+evidence:                         # only for `support: code`
+  - path: checks/r-le-4/verify.py # in-repo, under checks/
+    cmd: "cd checks/r-le-4 && ./run.sh"   # how to verify
     status: pass                  # pass | fail | skip | na | unknown
     sha256: "…"                   # optional pin
 refs: [ref/marashdeh-2026]        # optional, must point at kind: reference
-swarm: [smx69iv9s/m5]             # optional, must exist in data/reports.tsv
+support: text                     # required: code (a check in checks/) | text (argument in the card) | none
+url: "https://arxiv.org/abs/…"    # reference cards: the canonical link
+links:                            # any card: further web sources
+  - title: "Descent-set obstruction"
+    url: "https://arxiv.org/abs/2608.14726"
 created: 2026-12-02
 updated: 2026-12-02
 note: "one line saying what is left"   # optional, shown by `cafam open`
@@ -66,8 +69,10 @@ scalars, duplicate keys. If the parser cannot read it, it says which line.
 | plan | `draft`, `active`, `superseded` |
 
 **Strong statuses** — `family: excluded|counterexample|near-miss`, `result: proved|formalized|
-obstruction|modular|audit`, `question: answered` — require at least one `evidence:` entry, and family cards
-additionally require a `settled_by` edge to a result card.
+obstruction|modular|audit`, `question: answered` — require a declared `support:`; family cards
+additionally require a `settled_by` edge to a result card. `support: code` requires an evidence path
+under `checks/`; `support: text` says the argument is in the card; `support: none` is allowed and
+triggers a warning, so it is a deliberate admission rather than an oversight.
 
 ## Relations
 
@@ -115,11 +120,12 @@ Obsidian note: open `db/` as the vault root, so that `[[fam/x]]` resolves to `db
 | E016 | error | body wikilink resolves to no card |
 | E017 | error | `refs` entry missing |
 | E018 | error | `refs` entry is not a reference card |
-| E019 | error | malformed `swarm` entry |
-| E020 | error | `swarm` entry not in `data/reports.tsv` |
+| E027 | error | `support` not one of code/text/none |
+| E028 | error | `support: code` without an evidence path under `checks/` |
+| E029 | error | a link or `url` that is not http(s) |
 | E021 | error | evidence sha256 mismatch |
 | E022 | error | bad evidence `status` |
-| E023 | error | strong status without evidence |
+| E023 | error | `support: code` without evidence |
 | E024 | error | excluded/proved family without `settled_by` |
 | E025 | error | `supersedes` cycle |
 | E026 | error | evidence path absent (not marked external) |
@@ -131,5 +137,7 @@ Obsidian note: open `db/` as the vault root, so that `[[fam/x]]` resolves to `db
 | W010 | warn | non-schema front-matter key (use `x-`) |
 | W011 | warn | duplicate tags |
 | W012 | warn | `updated` precedes `created` |
+| W013 | warn | reference card with no `url:` |
+| W014 | warn | strong status with `support: none` — nothing here backs it |
 
 `cafam check --strict` turns warnings into errors, which is what CI runs.

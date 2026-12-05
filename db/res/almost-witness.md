@@ -7,12 +7,9 @@ tags: [obstruction, almost-witness, ag, compactification]
 rel:
   - [uses, res/scenario-cones]
 refs: [ref/ghosh-2025-conditional]
-swarm: [smwzlog9n/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzlog9n/m4/almost_witness_obstruction.md
-    external: true
 ---
 
 # Almost-witnesses

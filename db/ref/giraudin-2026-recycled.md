@@ -7,7 +7,8 @@ tags: [unrefereed, ai-generated, recycled-roots, type, degree-24]
 rel:
   - [uses, meth/frobenius-char-p]
 refs: []
-swarm: []
+url: "https://hexagonmath.org/2611.00040v1"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -29,9 +30,9 @@ needed to meet every Hasse derivative $H_1f,\dots,H_{d-1}f$ — i.e. exactly the
 
 * type does not increase under reduction mod $p$, nor under descent $np^e\to n$ in characteristic $p$;
 * for type $\le2$ the hypothesis is $p\nmid N_n$ for an explicit $N_n$, computed nonzero for
-  $3\le n\le22$ and $n=24$ — hence **no degree-24 counterexample of type ≤2**;
+ $3\le n\le22$ and $n=24$ — hence **no degree-24 counterexample of type ≤2**;
 * infinite degree families where every counterexample has type $\ge3$ ($5\cdot8009^e$, $6p^e$,
-  $7p^e$–$10p^e$, $20p^e$, $24p^e$), and for type $\ge4$ the first such degrees.
+ $7p^e$–$10p^e$, $20p^e$, $24p^e$), and for type $\ge4$ the first such degrees.
 
 How to use it: as a *lead*, not as evidence. The degree-24 type-≤2 claim is the kind of statement
 this project could check independently with the machinery of `fam/n24-support-5-term` and

@@ -9,7 +9,16 @@ rel:
   - [uses, ref/formal-conjectures]
   - [uses, ref/casas-alvero-2001]
 refs: [ref/casas-alvero-2001, ref/ghosh-2025-conditional, ref/formal-conjectures, ref/chellali-salinier-2012, ref/draisma-de-jong-2011, ref/de-frutos-2013-thesis]
-swarm: []
+links:
+  - title: "Wikipedia"
+    url: "https://en.wikipedia.org/wiki/Casas-Alvero_conjecture"
+  - title: "MathOverflow question 27851"
+    url: "https://mathoverflow.net/questions/27851"
+  - title: "Lean statement, marked research open"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Paper/CasasAlvero.lean"
+  - title: "zbMATH literature search"
+    url: "https://zbmath.org/?q=ti%3ACasas-Alvero"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 evidence: []

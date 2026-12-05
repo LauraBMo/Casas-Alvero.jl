@@ -8,16 +8,9 @@ degree: 20
 rel:
   - [uses, res/n20-six-root]
 refs: []
-swarm: [smx5hjutp/m1, smx5hjutp/m4, smx5hjutp/m5, smx5hjutp/m8, smx5jogvt/m6, smx5jogvt/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5hjutp/m1/report.md
-    external: true
-  - path: ../.ultramath/smx5hjutp/m4/report.md
-    external: true
-  - path: ../.ultramath/smx5jogvt/m6/report.md
-    external: true
 ---
 
 # Degree 20: configuration exclusions
@@ -25,14 +18,12 @@ evidence:
 Exact exclusions that were established *by configuration* rather than by chart count. Each is a
 theorem about the listed family; none is a CA20 claim.
 
-| family | source |
-|---|---|
-| unions of regular root polygons | `smx5hjutp/m1` |
-| every flat simple-centroid pattern in degree 20 (exact over $\mathbb Q[b,c,d]$) | `smx5hjutp/m4` |
-| two low-$R$ strata, independently reproduced | `smx5hjutp/m5` |
-| the class reached from the numerical basin, complete exclusion | `smx5hjutp/m8` |
-| six-root multisets with a nonidentity affine symmetry | `smx5jogvt/m6` |
-| all sufficiently small deformations of the exact degree-20 near-miss | `smx5jogvt/m8` |
+- unions of regular root polygons
+- every flat simple-centroid pattern in degree 20 (exact over $\mathbb Q[b,c,d]$)
+- two low-$R$ strata, independently reproduced
+- the class reached from the numerical basin, complete exclusion
+- six-root multisets with a nonidentity affine symmetry
+- all sufficiently small deformations of the exact degree-20 near-miss
 
 Two of these deserve emphasis. The **affine-symmetric** exclusion is the only place where a symmetry
 class (not a multiplicity pattern) is the organising principle. The **local rigidity** statement is

@@ -6,12 +6,12 @@ status: proved
 tags: [frobenius, necessary-condition, sharp]
 rel: []
 refs: [ref/von-bothmer-2006]
-swarm: [smx6371uv/m8, smx6aw35q/m4]
+links:
+  - title: "von Bothmer et al."
+    url: "https://arxiv.org/abs/math/0605090"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6371uv/m8/frobenius_root_gap_report.md
-    external: true
 ---
 
 # The root gap

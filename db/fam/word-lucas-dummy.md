@@ -9,12 +9,9 @@ rel:
   - [part_of, fam/word-universe]
   - [settled_by, res/lucas-dummy-minor]
 refs: []
-swarm: [smx654l0p/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx654l0p/m2/lucas_dummy_minor.md
-    external: true
 ---
 
 # Lucas-dummy words

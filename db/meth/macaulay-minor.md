@@ -9,7 +9,7 @@ rel:
   - [attacks, fam/word-y4-block]
   - [attacks, fam/n35-six-terms]
 refs: []
-swarm: [smx6371uv/m1, smx6dd6ll/m3, smx66vzbu/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -29,7 +29,7 @@ a $42\times42$ map $A_{11}\to A_{19}$.
 Two hard-won facts:
 
 * every individual short-residue shear gives $M_{\rho_i}=T_iM_g$ with $T_i\in GL(q,\mathbb Z)$ —
-  so complete row lattices, Smith invariants and maximal-minor gcds are **unchanged** by residue
-  replacement; changing residues cannot manufacture a nonzero minor;
+ so complete row lattices, Smith invariants and maximal-minor gcds are **unchanged** by residue
+ replacement; changing residues cannot manufacture a nonzero minor;
 * rank deficiency $k$ mod $p$ forces $p^k$ into every maximal minor, so a universal minor theorem
-  must control bad primes, not bypass them.
+ must control bad primes, not bypass them.

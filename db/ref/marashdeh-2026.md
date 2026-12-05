@@ -7,7 +7,8 @@ tags: [descent-sets, macmahon, bad-primes, sparsity]
 rel:
   - [uses, meth/resultant-dictionary]
 refs: []
-swarm: []
+url: "https://arxiv.org/abs/2608.14726"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -25,9 +26,9 @@ descent set. Consequences as stated in the abstract:
 * every subset is a descent set ⇒ **no counterexample has fewer than three recycled roots**;
 * hence a counterexample needs **at least four terms in centred normal form**;
 * bad primes come from binomial/descent counts; the Euler zigzag number $A_{11}$ makes $691$ bad
-  in degree 11;
+ in degree 11;
 * short proofs of the two characteristic-$p$ propositions, and two-element supports settled in
-  every characteristic.
+ every characteristic.
 
 This is the literature-side confirmation that the project's support-stratified strategy is the
 right shape: sparse centred supports are genuinely the first place a counterexample could live.

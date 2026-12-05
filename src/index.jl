@@ -44,7 +44,9 @@ function card_record(d::Db, c::Card)
         "in" => [[r, s] for (r, s) in get(g.inn, c.id, []) if r != "mentions"],
         "mentions_in" => [s for (r, s) in get(g.inn, c.id, []) if r == "mentions"],
         "refs" => c.refs,
-        "swarm" => c.swarm,
+        "support" => c.support,
+        "url" => c.url,
+        "links" => [[t, u] for (t, u) in c.links],
         "evidence" => [Dict{String,Any}("path" => string(e["path"]),
                                        "status" => string(get(e, "status", "")),
                                        "cmd" => string(get(e, "cmd", ""))) for e in c.evidence],
@@ -179,35 +181,6 @@ _tag_degree(c::Card) = begin
     return nothing
 end
 
-function write_coverage(d::Db, path::AbstractString)
-    tsv = joinpath(d.root, "data", "reports.tsv")
-    isfile(tsv) || return
-    rows = Tuple{String,String,String}[]
-    for line in eachline(tsv)
-        (isempty(strip(line)) || startswith(line, "#")) && continue
-        f = split(line, '\t')
-        length(f) >= 3 && push!(rows, (f[1], f[2], f[3]))
-    end
-    cited = Dict{String,Vector{String}}()
-    for c in d.cards, s in c.swarm
-        push!(get!(cited, s, String[]), c.id)
-    end
-    open(path, "w") do io
-        println(io, "# Report coverage\n")
-        println(io, "$(length(rows)) reports are recorded in `data/reports.tsv`; ")
-        println(io, "$(count(r -> haskey(cited, r[1]), rows)) of them are cited by at least one card.\n")
-        println(io, "## Cited\n")
-        for (id, cards) in sort(collect(cited))
-            println(io, "- `$id` ← " * join(cards, ", "))
-        end
-        println(io, "\n## Not yet mined\n")
-        println(io, "Each row is a report no card cites yet: work to fold into a card, or a decision that it is superseded.\n")
-        for (id, file, title) in rows
-            haskey(cited, id) && continue
-            println(io, "- `$id` ($file) — $title")
-        end
-    end
-end
 
 
 # ----------------------------------------------------------------- bibliography --

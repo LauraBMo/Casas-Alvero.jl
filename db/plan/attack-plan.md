@@ -13,7 +13,7 @@ rel:
   - [attacks, q/n24-six-roots]
   - [uses, res/numerical-is-not-a-theorem]
 refs: [ref/marashdeh-2026, ref/ghosh-2025-conditional]
-swarm: []
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 evidence: []
@@ -49,50 +49,50 @@ description than "a non-pure-power CA polynomial", and it is what the ranked lis
 ## 3. Ranked next moves
 
 1. **Degree 20, seven distinct roots** ([[q/n20-seven-roots]]). Finite: multiplicities are bounded by
-   10, so the pattern list is finite and the six-root pipeline (charts → residual systems → integer
-   Macaulay determinant → good prime) applies unchanged. Cost: roughly 2–5× the six-root run.
-   Expected outcome: another fixed-degree exclusion, no light on the general conjecture. This is the
-   safest way to buy another data point for the "sparse + high multiplicity" heuristic.
+ 10, so the pattern list is finite and the six-root pipeline (charts → residual systems → integer
+ Macaulay determinant → good prime) applies unchanged. Cost: roughly 2–5× the six-root run.
+ Expected outcome: another fixed-degree exclusion, no light on the general conjecture. This is the
+ safest way to buy another data point for the "sparse + high multiplicity" heuristic.
 2. **The $Y^4$ block** ([[fam/word-y4-block]]). Smallest explicit word-shape outside every proved
-   theorem. Compute the full critical matrix for small $n$ ($n\le8$) and look for the structural
-   reason the box basis stops — the box closes for $Z^r,Y^{r+1}$ and for $Y^3$, and something changes
-   at $Y^4$.
+ theorem. Compute the full critical matrix for small $n$ ($n\le8$) and look for the structural
+ reason the box basis stops — the box closes for $Z^r,Y^{r+1}$ and for $Y^3$, and something changes
+ at $Y^4$.
 3. **Universal IA by one chart** ([[q/universal-ia]]). The four closure routes are on record; three of
-   them (minor, terminal unit, $C_a$) are *the same* nonvanishing in different coordinates. The one
-   genuinely different route is (A) associated-prime avoidance done structurally, i.e. proving that
-   the recycled-root incidence forces a nonzero residue rather than checking a matrix. Attack by
-   trying to *falsify* it first: search for a word where $g_a\in\mathfrak p$ for a minimal prime, using
-   the bad-fibre inventory ([[res/p31-deep-bad-fibre]], [[res/n10-w5-full-face]]) as seeds. A clean
-   family of failures would tell us what the missing hypothesis is.
+ them (minor, terminal unit, $C_a$) are *the same* nonvanishing in different coordinates. The one
+ genuinely different route is (A) associated-prime avoidance done structurally, i.e. proving that
+ the recycled-root incidence forces a nonzero residue rather than checking a matrix. Attack by
+ trying to *falsify* it first: search for a word where $g_a\in\mathfrak p$ for a minimal prime, using
+ the bad-fibre inventory ([[res/p31-deep-bad-fibre]], [[res/n10-w5-full-face]]) as seeds. A clean
+ family of failures would tell us what the missing hypothesis is.
 4. **Six terms at degree 35** ([[fam/n35-six-terms]]). 237,336 supports — not feasible by enumeration at
-   the current design. Only worth starting if (3) produces a support-uniform criterion. Otherwise it
-   is a cost sink; say so now rather than after a month of compute.
+ the current design. Only worth starting if (3) produces a support-uniform criterion. Otherwise it
+ is a cost sink; say so now rather than after a month of compute.
 5. **Repair or refute Hypothesis L** ([[q/hypothesis-l]]). Different objective from CA: it would fix a
-   conditional literature proof. Cheapest concrete experiment: compute
-   $\operatorname{Res}_{q,q-1,\dots,1}$ for $q=n-2$ at $n=5,\dots,8$ and see whether the pattern of
-   bad primes stabilises. Low probability of a theorem; high value if it works, because it is a
-   publishable repair either way.
+ conditional literature proof. Cheapest concrete experiment: compute
+ $\operatorname{Res}_{q,q-1,\dots,1}$ for $q=n-2$ at $n=5,\dots,8$ and see whether the pattern of
+ bad primes stabilises. Low probability of a theorem; high value if it works, because it is a
+ publishable repair either way.
 
 ## 4. Primes: what they are good for, and the traps
 
 Primes are a *certification device*, not a search space.
 
 * **Lifting a positive result:** one good prime with a nonzero residue proves the integer is nonzero
-  ([[res/ca35-five-term]] uses this everywhere).
+ ([[res/ca35-five-term]] uses this everywhere).
 * **Bad-prime structure is real, not noise:** $p=37$ rank 41 vs $p=5$ rank 42 on the same $n=10$
-  system; $p=31$ vs $p=1009$ critical ranks 2599/2600; an $n=20$ word with a 1,275-row minor of
-  residue 39 at $p=43$ after rank loss at eleven smaller primes. A "random large prime" strategy will
-  miss these.
+ system; $p=31$ vs $p=1009$ critical ranks 2599/2600; an $n=20$ word with a 1,275-row minor of
+ residue 39 at $p=43$ after rank loss at eleven smaller primes. A "random large prime" strategy will
+ miss these.
 * **Trap 1 — leading coefficients.** A prime dividing a chart's leading coefficient fakes a unit
-  gcd. The recorded counterexample is
-  $g=(32003\cdot32009\cdot32027\cdot32029)x+1$: primitive, coprime to $g^2$ at each of those primes,
-  yet $g\mid g^2$ over $\mathbb Q$.
+ gcd. The recorded counterexample is
+ $g=(32003\cdot32009\cdot32027\cdot32029)x+1$: primitive, coprime to $g^2$ at each of those primes,
+ yet $g\mid g^2$ over $\mathbb Q$.
 * **Trap 2 — residue fields.** $R/\mathfrak m^2\not\cong\mathbb Z/p^2$ in general, and the residue
-  field can be a proper extension of $\mathbb F_p$. A point over $\mathbb F_{p^k}$ is not a point over
-  $\mathbb F_p$; counting points mod one prime is not counting solutions.
+ field can be a proper extension of $\mathbb F_p$. A point over $\mathbb F_{p^k}$ is not a point over
+ $\mathbb F_p$; counting points mod one prime is not counting solutions.
 * **Trap 3 — a bad modular point need not be singular.** $F_1=x(x-z)$, $F_2=x+pz$ has
-  $\operatorname{Res}=p(p+1)$ with a *reduced* maximal-rank point at $(0{:}1)$. Rank is not the whole
-  story.
+ $\operatorname{Res}=p(p+1)$ with a *reduced* maximal-rank point at $(0{:}1)$. Rank is not the whole
+ story.
 
 ## 5. Do not repeat
 
@@ -105,8 +105,8 @@ normalisations (they are done: [[res/terminal-residue-shear]]).
 ## 6. Open decisions for the project owner
 
 * **Tooling.** The earlier request mentioned *HomotopyContinuation.jl* plus "Henkel algnum"; the second
-  term was never resolved and no search found it. If it means a numerical algebraic-geometry package,
-  the certified path in [[meth/homotopy-continuation]] is the one to evaluate before spending compute.
+ term was never resolved and no search found it. If it means a numerical algebraic-geometry package,
+ the certified path in [[meth/homotopy-continuation]] is the one to evaluate before spending compute.
 * **Target.** Between "another fixed-degree exclusion" (move 1) and "the universal gate" (move 3),
-  the first buys certainty and the second is the only route to the conjecture. Both are honest; they
-  are not equally interesting.
+ the first buys certainty and the second is the only route to the conjecture. Both are honest; they
+ are not equally interesting.

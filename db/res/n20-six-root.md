@@ -7,15 +7,9 @@ tags: [proved, degree-20, multiplicity, six-roots]
 degree: 20
 rel: []
 refs: [ref/castryck-2012]
-swarm: [smx5z7p5i/m3, smx5mk665/m8, smx5z7p5i/m7]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../results/ca20-six-root/checkpoint.md
-    external: true
-  - path: ../.ultramath/smx5z7p5i/m3/report.md
-    external: true
-    status: pass
 ---
 
 # Degree 20, exactly six distinct roots: excluded

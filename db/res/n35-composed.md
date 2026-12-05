@@ -7,12 +7,9 @@ tags: [proved, degree-35, composed]
 degree: 35
 rel: []
 refs: []
-swarm: [smx66i14v/m5]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m5/composed_solution/proof.md
-    external: true
 ---
 
 # Composed strata

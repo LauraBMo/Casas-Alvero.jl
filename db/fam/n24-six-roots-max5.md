@@ -11,12 +11,9 @@ rel:
   - [settled_by, res/n24-six-roots-max5]
   - [uses, res/n24-max-mult-16]
 refs: [ref/giraudin-2026-recycled]
-swarm: [smx639h2f/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx639h2f/m8/report.md
-    external: true
 ---
 
 # Degree 24, six roots, multiplicity ≤5

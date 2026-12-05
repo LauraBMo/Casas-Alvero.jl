@@ -7,12 +7,9 @@ tags: [modular, n20, bad-fibre, obstruction, ph]
 degree: 20
 rel: []
 refs: []
-swarm: [smx6dd6ll/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6dd6ll/m2/higher_prefix_deep_bad_fibre_obstruction.md
-    external: true
 ---
 
 # A deep bad fibre in degree 20

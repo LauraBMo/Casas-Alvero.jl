@@ -9,12 +9,9 @@ rel:
   - [part_of, fam/word-universe]
   - [settled_by, res/repeated-terminal-minor]
 refs: []
-swarm: [smx66vzbu/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66vzbu/m4/cubic_terminal_minor_report.md
-    external: true
 ---
 
 # Cubic terminal

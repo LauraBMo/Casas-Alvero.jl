@@ -11,12 +11,9 @@ rel:
   - [part_of, fam/real-rooted]
   - [uses, res/n35-real-rooted-bound]
 refs: [ref/abel-goncharov, ref/schaub-spivakovsky-2025]
-swarm: [smx66i14v/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m8/real_top_rungs.md
-    external: true
 ---
 
 # Real-rooted degree 35

@@ -10,12 +10,9 @@ rel:
   - [part_of, strat/n35]
   - [settled_by, res/n35-mult-31]
 refs: []
-swarm: [smx66i14v/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m2/x31_proof.md
-    external: true
 ---
 
 # Multiplicity 31 in degree 35

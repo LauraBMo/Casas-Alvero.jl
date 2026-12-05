@@ -7,14 +7,9 @@ tags: [degree-35, 2-1-1, shared-rungs, redundant-audit]
 degree: 35
 rel: []
 refs: []
-swarm: [smx6c29nz/m3, smx6c29nz/m2, smx6c29nz/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6c29nz/m3/AUDIT_211.md
-    external: true
-  - path: ../.ultramath/smx6c29nz/m3/certificates
-    external: true
 ---
 
 # The 2+1+1 shared-rung class

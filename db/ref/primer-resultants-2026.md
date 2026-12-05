@@ -7,7 +7,8 @@ tags: [textbook, resultants, small-degree, exposition]
 rel:
   - [uses, meth/resultant-dictionary]
 refs: []
-swarm: []
+url: "https://doi.org/10.1007/s44425-026-00047-6"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

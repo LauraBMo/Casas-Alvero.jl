@@ -11,12 +11,9 @@ rel:
   - [settled_by, res/n20-six-root]
   - [uses, res/n20-max-mult-10]
 refs: [ref/castryck-2012]
-swarm: [smx5z7p5i/m3, smx5mk665/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../results/ca20-six-root/checkpoint.md
-    external: true
 ---
 
 # Degree 20, exactly six distinct roots

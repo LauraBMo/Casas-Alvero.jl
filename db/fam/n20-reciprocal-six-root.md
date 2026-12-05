@@ -12,12 +12,9 @@ rel:
   - [uses, res/mobius-transport-failure]
   - [settled_by, res/n20-reciprocal-six-root]
 refs: []
-swarm: [smx5jogvt/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5jogvt/m1/report.md
-    external: true
 ---
 
 # Reciprocal six-root configurations in degree 20

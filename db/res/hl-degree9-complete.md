@@ -9,16 +9,9 @@ rel:
   - [part_of, q/hypothesis-l]
   - [uses, res/hl-restricted-nonvanishing]
 refs: []
-swarm: [smx5zryug/m1, smx5zryug/m3, smx5zryug/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5zryug/m1/report.md
-    external: true
-  - path: ../.ultramath/smx5zryug/m3/binary_annihilator_report.md
-    external: true
-  - path: ../.ultramath/smx5zryug/m6/hc_restricted/README.md
-    external: true
 ---
 
 # Degree 9, complete
@@ -29,12 +22,12 @@ Hypothesis-L statement holds for every word — exhaustively, not family by fami
 
 Companion results in the same run:
 
-* **binary associated-prime certificates** (`smx5zryug/m3`): actual restricted-resultant nonvanishing
-  for every degree-9 word in the 966 symmetry representatives with exactly three distinct labels,
-  proved by associated-prime certificates rather than by evaluation;
-* a **HomotopyContinuation package** for degree 9 (`smx5zryug/m6`): runnable artifacts and locally
-  executed Python/Sage checks. Note the README's own disclaimer — no Julia or server computation was
-  run, and it is a verification aid, not evidence.
+* **binary associated-prime certificates**: actual restricted-resultant nonvanishing
+ for every degree-9 word in the 966 symmetry representatives with exactly three distinct labels,
+ proved by associated-prime certificates rather than by evaluation;
+* a **HomotopyContinuation package** for degree 9: runnable artifacts and locally
+ executed Python/Sage checks. Note the README's own disclaimer — no Julia or server computation was
+ run, and it is a verification aid, not evidence.
 
 This is the only *complete degree* in the restricted search, and the reason degree 9 is used as the
 regression bed: any new universal criterion must reproduce these 4,140 nonzero resultants.

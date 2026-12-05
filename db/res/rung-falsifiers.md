@@ -8,12 +8,9 @@ rel:
   - [uses, res/witness-structure]
   - [distinct_from, res/rung-34-model, "the degree-35 model is a single polynomial failing exactly rung 34; this is a two-parameter family failing any one chosen rung, with the other rungs genuinely satisfied. Different objects, different purpose."]
 refs: []
-swarm: [smwzj1uvn/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzj1uvn/m4/audit.md
-    external: true
 ---
 
 # Falsifier family

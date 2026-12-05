@@ -10,7 +10,10 @@ note: "No exclusion method in the project reaches six terms at degree 35; sparse
 rel:
   - [part_of, strat/n35]
 refs: [ref/marashdeh-2026]
-swarm: []
+links:
+  - title: "Descent-set obstruction"
+    url: "https://arxiv.org/abs/2608.14726"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 evidence: []

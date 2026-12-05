@@ -6,12 +6,9 @@ status: proved
 tags: [abel, newton, moments, integral]
 rel: []
 refs: [ref/abel-goncharov]
-swarm: [smx6fojbb/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m1/higher_abel_newton_moments.md
-    external: true
 ---
 
 # The higher Newton system
@@ -19,7 +16,7 @@ evidence:
 On a bad component the roots of $G_a$ are $\{0,0\}\cup\{y_i\}\cup\{\zeta_j\}$ and
 $G_a(y_i)=y_i^2\rho_i$. With $P_0=n$, $P_k=\sum_i y_i^k+\sum_j\zeta_j^k$:
 
-$$P_k=\sum_{j=1}^{\min(k-1,L)}(-1)^{j+1}F_jP_{k-j}+\mathbf 1_{k\le L}(-1)^{k+1}kF_k .$$
+$$P_k=\sum_{j=1}^{\min(k-1,L)}(-1)^{j+1}F_jP_{k-j}+\mathbf 1_{k\le L}(-1)^{k+1}kF_k.$$
 
 Valid integrally and in every characteristic; declared leading and terminal zeros are not deleted.
 The $k\ge3$ equations are not a formal consequence of the $k=1,2$ Abel–Vieta laws: the Jacobian of

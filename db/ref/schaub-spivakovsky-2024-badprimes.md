@@ -7,7 +7,8 @@ tags: [bad-primes, resultants, bound, char-p]
 rel:
   - [uses, meth/frobenius-char-p]
 refs: []
-swarm: []
+url: "https://arxiv.org/abs/2411.13967"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

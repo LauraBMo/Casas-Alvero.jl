@@ -6,12 +6,9 @@ status: obstruction
 tags: [numerical, discipline, unrun]
 rel: []
 refs: []
-swarm: [smx5z7p5i/m2, smx5zryug/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../results/ca20-hc-server.tar.gz
-    external: true
 ---
 
 # The numerical rule

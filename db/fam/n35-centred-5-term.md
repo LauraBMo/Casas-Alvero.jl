@@ -12,14 +12,9 @@ rel:
   - [settled_by, res/ca35-five-term]
   - [distinct_from, fam/n35-5-term-2-witness, "different theorem: this one fixes the centred support and allows all witness patterns; the other fixes at-most-two-nonzero-roots and allows every support. Neither implies the other as a statement, although both are true."]
 refs: [ref/marashdeh-2026, ref/schaub-spivakovsky-2024-badprimes]
-swarm: [smx69iv9s/m5, smx69iv9s/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx69iv9s/m5/SOLUTION.md
-    external: true
-    cmd: "bash reproduce.sh"
-    status: pass
 ---
 
 # Degree 35, centred five-term supports
@@ -32,6 +27,6 @@ The completed split is $40\,424$ (zero-binomial lemma) $+476$ (constant-Hasse/mo
 $+16$ (two-variable gcd 1 with Bézout cofactors, $p=7$) $+4$ (routed to $p=3,5$). There are no
 unresolved supports.
 
-**Ledger hazard.** `smx69iv9s/m8`'s "496 remaining supports" and `smx6c29nz`'s "493 remaining of the
+**Ledger hazard.** an earlier audit's "496 remaining supports" and an audit's "493 remaining of the
 1+1+1+1 shape" are coverage statements of those partial audits. They are superseded by this map;
 do not quote them as the open set.

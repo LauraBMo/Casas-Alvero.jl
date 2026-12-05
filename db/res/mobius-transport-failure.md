@@ -6,18 +6,9 @@ status: proved
 tags: [mobius, reciprocal, induction, transport]
 rel: []
 refs: []
-swarm: [smwziyhfz/m5, smwzj1uvn/m3]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwziyhfz/m5/proof.md
-    external: true
-    cmd: "python3 verify_all_m5.py"
-    status: pass
-  - path: ../.ultramath/smwzj1uvn/m3/verify_mobius.py
-    external: true
-    cmd: "python3 verify_mobius.py"
-    status: pass
 ---
 
 # Möbius transport

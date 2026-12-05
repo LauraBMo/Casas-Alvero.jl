@@ -7,7 +7,8 @@ tags: [thesis, arithmetic, bad-primes, p-adic]
 rel:
   - [uses, meth/frobenius-char-p]
 refs: []
-swarm: []
+url: "https://zbmath.org/?q=ti%3ACasas-Alvero"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

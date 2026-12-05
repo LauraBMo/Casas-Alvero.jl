@@ -4,7 +4,7 @@ const USAGE = """
 cafam — the Casas–Alvero family database
 
   cafam check [--strict] [--strict-evidence]     validate every card and the graph
-  cafam build                                    regenerate build/ (index, graph, HTML, coverage)
+  cafam build                                    regenerate build/ (index, graph, HTML browser)
   cafam show <id>                                one card, with backlinks and edge notes
   cafam query <regex> [--kind K] [--status S] [--tag T]
   cafam open [--kind K]                          open and partial fronts, by degree
@@ -12,7 +12,6 @@ cafam — the Casas–Alvero family database
   cafam graph <id> [--depth N] [--up]            local neighbourhood of a card
   cafam path <id-a> <id-b>                       shortest relation path between two cards
   cafam new <kind> <slug> [--title T]            create a card from the template
-  cafam sync [--runs DIR]                        regenerate data/reports.tsv from a run tree
   cafam visuals                                  redraw docs/img/*.png
   cafam export dot|mmd|json|html [--out FILE]    export the graph or the browser
   cafam ls [--kind K] [--status S]               one line per card
@@ -83,7 +82,6 @@ function cmd_build(args)
     write_mermaid(d, joinpath(b, "graph.mmd"))
     write_index_md(d, joinpath(b, "INDEX.md"))
     write_where_to_look(d, joinpath(b, "where-to-look.md"))
-    write_coverage(d, joinpath(b, "coverage.md"))
     write_bibliography(d, joinpath(b, "bibliography.md"))
     write_visuals(d, joinpath(root, "docs", "img"))
     # The documentation site can only serve files under docs/src/, so the browser and the
@@ -127,7 +125,11 @@ function cmd_show(args)
     for e in c.evidence
         println("evidence: ", get(e, "path", "?"), "  ", get(e, "status", ""), "  ", get(e, "cmd", ""))
     end
-    isempty(c.swarm) || println("runs: ", join(c.swarm, " "))
+    isempty(c.url) || println("url: ", c.url)
+    for (t, u) in c.links
+        println("link: ", t, " <", u, ">")
+    end
+    println("support: ", c.support)
     println("\n-- edges --")
     for l in _edges_text(d, c)
         println(l)
@@ -269,7 +271,7 @@ tags: []
 rel: []
 evidence: []
 refs: []
-swarm: []
+support: none
 created: $(Dates.today())
 updated: $(Dates.today())
 ---
@@ -288,23 +290,6 @@ Status: **$status**. One paragraph saying exactly what this card is and what its
     end
     println("created $path")
     return 0
-end
-
-function cmd_sync(args)
-    d = load_db(_root(args))
-    runs = _opt(args, "--runs", nothing)
-    res = sync!(d; runs = runs)
-    println("inventory: $(res.rows) rows → $(res.path)")
-    println("cited by cards: $(res.cited) / $(res.rows)")
-    if isempty(res.uncited)
-        println("every report is cited")
-    else
-        println("uncited ($(length(res.uncited))) — card them or list them in res/superseded-reports:")
-        for id in res.uncited
-            println("  ", id)
-        end
-    end
-    return isempty(res.uncited) ? 0 : 0
 end
 
 function cmd_visuals(args)
@@ -348,7 +333,6 @@ function main(argv = ARGS)
         cmd == "new" && return cmd_new(args)
         cmd == "export" && return cmd_export(args)
         cmd == "visuals" && return cmd_visuals(args)
-        cmd == "sync" && return cmd_sync(args)
         cmd in ("help", "-h", "--help") && (print(USAGE); return 0)
         println(stderr, "unknown command `$cmd`"); print(USAGE); return 2
     catch e

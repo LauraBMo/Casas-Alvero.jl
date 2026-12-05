@@ -7,12 +7,12 @@ tags: [ghosh, audit, v1, homological-injection, obstruction]
 rel:
   - [uses, res/ghosh-audit]
 refs: [ref/ghosh-2025-conditional]
-swarm: [smwzksze6/m6]
+links:
+  - title: "arXiv 2501.09272"
+    url: "https://arxiv.org/abs/2501.09272"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzksze6/m6/audit_report.md
-    external: true
 ---
 
 # The v1 gap

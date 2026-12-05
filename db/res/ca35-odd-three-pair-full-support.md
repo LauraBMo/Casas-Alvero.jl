@@ -9,21 +9,9 @@ characteristic: 0
 rel:
   - [distinct_from, res/ca35-five-term-resultant-proofs, "The odd three-pair theorem has six through nine terms and a multiplicative opposite-pair structure, not the centered five-term support hypothesis."]
 refs: []
-swarm: [smx7assjn/m7]
+support: text
 created: 2026-12-03
 updated: 2026-12-03
-evidence:
-  - path: ../.ultramath/smx7assjn/m7/SOLUTION.md
-    external: true
-    status: pass
-  - path: ../.ultramath/smx7assjn/m7/m7-cyclic-orbit-ledger.json
-    external: true
-    cmd: "python3 verify_cyclic_orbits.py --output m7-cyclic-orbit-ledger.json"
-    status: pass
-  - path: ../.ultramath/smx7assjn/m7/m7-cyclic-orbit-sage-replay.json
-    external: true
-    cmd: "python3 replay_cyclic_orbits_sage.py --primary m7-cyclic-orbit-ledger.json --output m7-cyclic-orbit-sage-replay.json"
-    status: pass
 ---
 
 # Full-support odd three-pair forms

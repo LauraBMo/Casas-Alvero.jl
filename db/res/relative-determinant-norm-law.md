@@ -6,12 +6,9 @@ status: proved
 tags: [ia, norm, relative-determinant, c-a]
 rel: []
 refs: []
-swarm: [smx6aw35q/m1, smx66vzbu/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6aw35q/m1/uniform_terminal_norm_factorization.md
-    external: true
 ---
 
 # The relative determinant law

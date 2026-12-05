@@ -8,12 +8,12 @@ characteristic: 0
 rel:
   - [part_of, q/universal-ia]
 refs: [ref/schaub-spivakovsky-2025, ref/schaub-spivakovsky-2024-badprimes]
-swarm: [smx6dd6ll/m3, smx6aw35q/m8]
+links:
+  - title: "Schaub–Spivakovsky: CA as a height statement"
+    url: "https://arxiv.org/abs/2312.08742"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../results/universal-ia-closure.md
-    external: true
 ---
 
 # The word universe

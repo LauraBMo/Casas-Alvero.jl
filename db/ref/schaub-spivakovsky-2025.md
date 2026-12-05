@@ -7,7 +7,8 @@ tags: [height, resultants, ideal-theory, partial-result]
 rel:
   - [uses, meth/resultant-dictionary]
 refs: []
-swarm: []
+url: "https://doi.org/10.1216/jca.2025.17.199"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

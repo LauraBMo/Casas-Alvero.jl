@@ -6,14 +6,9 @@ status: proved
 tags: [runs, flat-pattern, pinning, enestrom-kakeya]
 rel: []
 refs: []
-swarm: [smwziyhfz/m4, smwziyhfz/m7]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwziyhfz/m4/report.md
-    external: true
-  - path: ../.ultramath/smwziyhfz/m7/report.md
-    external: true
 ---
 
 # Run-pinning

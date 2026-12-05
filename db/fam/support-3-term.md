@@ -9,12 +9,14 @@ rel:
   - [part_of, q/casas-alvero]
   - [settled_by, res/trinomials]
 refs: [ref/marashdeh-2026, ref/ipitchford-eight-term]
-swarm: [smwz3dkrn/m1]
+links:
+  - title: "Descent-set obstruction"
+    url: "https://arxiv.org/abs/2608.14726"
+  - title: "Degree-20 sparsity candidate"
+    url: "https://github.com/ipitchford/casas-alvero-eight-term"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwz3dkrn/m1/report.md
-    external: true
 ---
 
 # Three terms, every degree

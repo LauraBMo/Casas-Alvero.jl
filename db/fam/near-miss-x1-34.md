@@ -10,12 +10,9 @@ rel:
   - [part_of, fam/real-rooted]
   - [settled_by, res/rung-34-model]
 refs: []
-swarm: [smx66i14v/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m8/real_top_rungs.md
-    external: true
 ---
 
 # $(x-1)^{34}(x+34)$

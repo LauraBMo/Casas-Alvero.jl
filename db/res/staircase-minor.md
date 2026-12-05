@@ -6,16 +6,9 @@ status: proved
 tags: [staircase, minor, proven]
 rel: []
 refs: []
-swarm: [smx66vzbu/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66vzbu/m1/staircase_uniform_ia.md
-    external: true
-    cmd: "python3 verify.py"
-    status: pass
-  - path: ../.ultramath/smx66vzbu/m1/staircase_uniform_minor_certificates.json
-    external: true
 ---
 
 # The staircase minor

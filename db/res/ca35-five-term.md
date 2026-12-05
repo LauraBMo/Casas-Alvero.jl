@@ -7,18 +7,9 @@ tags: [proved, degree-35, support, sparse, p-adic]
 degree: 35
 rel: []
 refs: [ref/marashdeh-2026]
-swarm: [smx69iv9s/m5, smx69iv9s/m2, smx69iv9s/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx69iv9s/m5/SOLUTION.md
-    external: true
-    cmd: "bash reproduce.sh"
-    status: pass
-  - path: ../.ultramath/smx69iv9s/m5/results/final_summary.json
-    external: true
-  - path: ../.ultramath/smx69iv9s/m5/results/final_support_map.csv
-    external: true
 ---
 
 # Degree 35: the complete five-term map
@@ -42,6 +33,6 @@ keeps at most five terms, and $\le4$ terms is [[res/n35-centred-4-term]]. Hence 
 polynomial with at most five nonzero monomials is excluded.
 
 **Do not read the "496 residual supports" ledger as the open set.** The 496-list in
-`smx69iv9s/m8` is the residue of a *partial* collision audit, not of the completed map above; the
+an audit is the residue of a *partial* collision audit, not of the completed map above; the
 2+1+1 certificate [[res/ca35-211-audit]] re-proves 2,976 of those rows independently. The completed
 split $40424+476+16+4=40920$ is the whole support range.

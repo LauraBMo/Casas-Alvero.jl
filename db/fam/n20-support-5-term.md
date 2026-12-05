@@ -10,12 +10,12 @@ rel:
   - [part_of, strat/n20]
   - [settled_by, res/n20-support-5]
 refs: [ref/ipitchford-eight-term, ref/marashdeh-2026]
-swarm: [smx5mk665/m3]
+links:
+  - title: "Degree-20 sparsity candidate (unrefereed)"
+    url: "https://github.com/ipitchford/casas-alvero-eight-term"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5mk665/m3/report.md
-    external: true
 ---
 
 # Degree 20, exactly five monomials

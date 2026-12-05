@@ -9,12 +9,9 @@ rel:
   - [part_of, fam/word-universe]
   - [settled_by, res/lemma-a-nzd]
 refs: []
-swarm: [smx5gj71v/m3, smx5kobrw/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5gj71v/m3/prefix_CI_report.md
-    external: true
 ---
 
 # At most two labels

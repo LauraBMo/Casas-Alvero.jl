@@ -17,17 +17,6 @@ struct CheckOptions
 end
 CheckOptions(; strict = false, external_evidence = true) = CheckOptions(strict, external_evidence)
 
-function _report_catalog(root::AbstractString)
-    path = joinpath(root, "data", "reports.tsv")
-    isfile(path) || return nothing
-    ids = Set{String}()
-    for line in eachline(path)
-        (isempty(strip(line)) || startswith(line, "#")) && continue
-        push!(ids, split(line, '\t'; limit = 2)[1])
-    end
-    return ids
-end
-
 function check_db(d::Db; opts::CheckOptions = CheckOptions())
     F = Finding[]
     err(code, where, msg) = push!(F, Finding(:error, code, where, msg))
@@ -122,13 +111,21 @@ function check_db(d::Db; opts::CheckOptions = CheckOptions())
         end
     end
 
-    # ---- swarm citations ----------------------------------------------------
-    catalog = _report_catalog(root)
-    if catalog !== nothing
-        for c in d.cards, s in c.swarm
-            occursin(r"^sm[a-z0-9]+/m\d+$", s) ||
-                err("E019", c.relpath, "`swarm` entry `$s` must look like `smxxxx/mN`")
-            s in catalog || err("E020", c.relpath, "`swarm` entry `$s` is not in data/reports.tsv")
+    # ---- support, url, links ------------------------------------------------
+    for c in d.cards
+        c.support in ("code", "text", "none") ||
+            err("E027", c.relpath, "`support` must be `code`, `text` or `none`, got `$(c.support)`")
+        if c.support == "code"
+            any(e -> startswith(String(e["path"]), "checks/"), c.evidence) ||
+                err("E028", c.relpath, "`support: code` needs an `evidence:` path under checks/")
+        end
+        if c.kind == "reference"
+            isempty(c.url) && warn("W013", c.relpath, "reference card without `url:` — no external link")
+            !isempty(c.url) && !startswith(c.url, "http") &&
+                err("E029", c.relpath, "`url` must start with http(s)")
+        end
+        for (t, u) in c.links
+            startswith(u, "http") || err("E029", c.relpath, "link `$(t)` has a non-http url")
         end
     end
 
@@ -158,8 +155,12 @@ function check_db(d::Db; opts::CheckOptions = CheckOptions())
     for c in d.cards
         allowed = get(STRONG_STATUSES, c.kind, ())
         c.status in allowed || continue
-        isempty(c.evidence) &&
-            err("E023", c.relpath, "status `$(c.status)` needs at least one `evidence:` entry")
+        if c.support == "code"
+            isempty(c.evidence) &&
+                err("E023", c.relpath, "`support: code` needs at least one `evidence:` entry")
+        elseif c.support == "none"
+            warn("W014", c.relpath, "status `$(c.status)` with `support: none`: nothing in the card, the repo or the literature backs it")
+        end
         if c.kind == "family"
             any(t -> d.byid[t].kind == "result", [t for (r, t, _) in c.rel if r == "settled_by" && haskey(d.byid, t)]) ||
                 err("E024", c.relpath, "status `$(c.status)` needs a `settled_by` edge to a result card")

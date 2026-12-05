@@ -8,12 +8,9 @@ degree: 20
 rel:
   - [uses, res/tower-identity-bank]
 refs: []
-swarm: [smx5hjutp/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5hjutp/m6/report.md
-    external: true
 ---
 
 # Degree 20, exactly five distinct roots

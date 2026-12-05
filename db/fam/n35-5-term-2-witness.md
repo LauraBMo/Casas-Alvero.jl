@@ -11,14 +11,9 @@ rel:
   - [settled_by, res/n35-two-witness]
   - [distinct_from, fam/n35-centred-5-term, "witness-count statement over every support, not a support statement over every witness pattern; the two proofs are independent and neither scope contains the other."]
 refs: [ref/giraudin-2026-recycled, ref/marashdeh-2026]
-swarm: [smx69iv9s/m2, smx69iv9s/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx69iv9s/m2/two_witness_proof.md
-    external: true
-  - path: ../.ultramath/smx69iv9s/m8/full-two-witness-audit.json
-    external: true
 ---
 
 # Degree 35, ≤2 nonzero witnesses

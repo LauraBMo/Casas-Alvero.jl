@@ -7,12 +7,9 @@ tags: [obstruction, local-global, macaulay, minimal-generators]
 rel:
   - [uses, res/almost-witness]
 refs: [ref/ghosh-2025-conditional]
-swarm: [smwzl31de/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzl31de/m4/audit.md
-    external: true
 ---
 
 # The local–global gap

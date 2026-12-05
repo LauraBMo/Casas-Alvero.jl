@@ -7,14 +7,9 @@ tags: [proved, degree-35, two-witness, exact]
 degree: 35
 rel: []
 refs: []
-swarm: [smx69iv9s/m2, smx69iv9s/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx69iv9s/m2/two_witness_proof.md
-    external: true
-  - path: ../.ultramath/smx69iv9s/m8/full-two-witness-audit.json
-    external: true
 ---
 
 # Two-witness exclusion, degree 35

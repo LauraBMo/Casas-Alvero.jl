@@ -7,12 +7,9 @@ tags: [proved, all-n, two-roots, rigidity, hermite]
 rel:
   - [uses, res/tower-identity-bank]
 refs: []
-swarm: [smwzj1uvn/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smwzj1uvn/m1/proof.md
-    external: true
 ---
 
 # Two-root rigidity

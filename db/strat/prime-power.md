@@ -7,7 +7,10 @@ tags: [degree, closed, p-adic]
 rel:
   - [part_of, q/casas-alvero]
 refs: [ref/chellali-salinier-2012, ref/schaub-spivakovsky-2024-badprimes]
-swarm: [smwz3dkrn/m5]
+links:
+  - title: "von Bothmer et al., arXiv"
+    url: "https://arxiv.org/abs/math/0605090"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---

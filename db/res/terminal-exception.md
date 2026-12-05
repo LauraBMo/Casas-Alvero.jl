@@ -6,12 +6,9 @@ status: proved
 tags: [terminal, good-prime, determinant]
 rel: []
 refs: []
-swarm: [smx66vzbu/m5]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66vzbu/m5/terminal_exception_minor.md
-    external: true
 ---
 
 # Terminal exception

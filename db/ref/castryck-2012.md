@@ -7,7 +7,8 @@ tags: [degree-12, groebner, descent-sets, dimension]
 rel:
   - [uses, meth/self-contained-elimination]
 refs: []
-swarm: [smwz3dkrn/m7, smx639h2f/m3]
+url: "https://arxiv.org/abs/1208.5404"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -24,4 +25,4 @@ infinitely-many-degrees theorems miss. The paper calls pushing that computation 
 degree-20 work is organised by multiplicity pattern and support rather than by one big ideal.
 
 **Provenance.** Abstract read 2026-12-02 via the arXiv API; Theorem 4/5 numbering is quoted from
-the project's earlier literature audit (`smwz3dkrn/m7`), which read the paper.
+the project's earlier literature audit, which read the paper.

@@ -7,7 +7,8 @@ tags: [p-adic, valuations, survey, ems]
 rel:
   - [uses, meth/frobenius-char-p]
 refs: []
-swarm: []
+url: "https://zbmath.org/?q=ti%3ACasas-Alvero"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -21,7 +22,7 @@ The expository source that reinterpreted the Graf von Bothmer–Labs–Schicho�
 terms of $p$-adic valuations, and that stated the equivalence used by everyone since:
 
 $$\mathrm{CA}_{d,0}\ \text{holds} \iff \mathrm{CA}_{d,p}\ \text{holds for some }p \iff
-\mathrm{CA}_{d,p}\ \text{holds for all but finitely many }p .$$
+\mathrm{CA}_{d,p}\ \text{holds for all but finitely many }p.$$
 
 A prime is **bad for $d$** when $\mathrm{CA}_{d,p}$ fails. This is the vocabulary in
 `strat/char-p` and `meth/frobenius-char-p`, and the source of the "bad-prime list" strategy that

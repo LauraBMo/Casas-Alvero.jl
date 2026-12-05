@@ -6,12 +6,9 @@ status: proved
 tags: [nzd, artinian, lemma, transfer]
 rel: []
 refs: []
-swarm: [smx6371uv/m2, smx5gj71v/m3]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6371uv/m2/euler_jacobian_strategy.md
-    external: true
 ---
 
 # Lemma A

@@ -7,7 +7,8 @@ tags: [closed-degrees, 5p-e, bad-primes, composed]
 rel:
   - [uses, meth/frobenius-char-p]
 refs: []
-swarm: []
+url: "https://hal.science/hal-00748843"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -26,7 +27,7 @@ Two consequences for this database:
 
 * `strat/n35` can state why $35=5\cdot7$ is *not* covered: $7$ is on the bad list.
 * `fam/n35-composed` (`g(x^5)`, `g(x^7)`) is the characteristic-zero shadow of this family; the bad
-  primes are exactly where those composed degrees escape the theorem.
+ primes are exactly where those composed degrees escape the theorem.
 
 **Provenance.** Citation and statement from a citing source's reference list and abstract snippet
 (2026-12-02). The paper itself was not read.

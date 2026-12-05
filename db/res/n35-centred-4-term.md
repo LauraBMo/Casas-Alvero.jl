@@ -7,12 +7,9 @@ tags: [proved, degree-35, support, centred]
 degree: 35
 rel: []
 refs: [ref/marashdeh-2026]
-swarm: [smx66i14v/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx66i14v/m1/degree35_five_terms.md
-    external: true
 ---
 
 # Degree 35: centred ≤4 terms

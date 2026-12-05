@@ -11,12 +11,9 @@ rel:
   - [part_of, fam/n20-support-5-term]
   - [settled_by, res/n20-support-5]
 refs: [ref/ipitchford-eight-term]
-swarm: [smx5jogvt/m4]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5jogvt/m4/report.md
-    external: true
 ---
 
 # Degree 20, ≤4 monomials

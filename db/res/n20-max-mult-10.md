@@ -7,12 +7,9 @@ tags: [proved, degree-20, multiplicity-bound, p-adic]
 degree: 20
 rel: []
 refs: []
-swarm: [smx5mk665/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx5mk665/m8/report.md
-    external: true
 ---
 
 # Degree 20: multiplicity ≤ 10

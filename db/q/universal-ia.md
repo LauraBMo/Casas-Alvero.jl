@@ -12,12 +12,12 @@ rel:
   - [uses, res/frozen-collision-derivative]
   - [uses, res/gcd-defect-identity]
 refs: [ref/schaub-spivakovsky-2025]
-swarm: [smx6dd6ll/m3, smx6aw35q/m5]
+links:
+  - title: "Schaub–Spivakovsky: height formulation"
+    url: "https://doi.org/10.1216/jca.2025.17.199"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../results/universal-ia-closure.md
-    external: true
 ---
 
 # Universal IA

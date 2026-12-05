@@ -6,16 +6,9 @@ status: formalized
 tags: [lean, mathlib, formalised, core-only]
 rel: []
 refs: [ref/formal-conjectures]
-swarm: [smwz8cmie/m8]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../results/r-le-4-proof/formal-core/CasasAlvero.lean
-    external: true
-  - path: ../results/r-le-4-proof/formal-core/verify.sh
-    external: true
-    cmd: "bash verify.sh"
-    status: pass
 ---
 
 # The Lean core

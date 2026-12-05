@@ -8,12 +8,9 @@ rel:
   - [part_of, q/universal-ia]
   - [uses, res/witness-free-cover]
 refs: []
-swarm: [smx6fojbb/m6]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m6/descent_signed_support.md
-    external: true
 ---
 
 # Signed supports

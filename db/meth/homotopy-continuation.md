@@ -7,7 +7,7 @@ tags: [numerical, homotopy, hc, evidence-only]
 rel:
   - [blocked_by, res/numerical-is-not-a-theorem]
 refs: []
-swarm: [smx5zryug/m6, smx5z7p5i/m2]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
@@ -21,7 +21,7 @@ would follow per component. A `HomotopyContinuation.jl` server package was writt
 trace.
 
 What the project actually has from numeric work is scaled-down evidence: certified Sylvester
-degree bounds, modular point searches, and scoped numerical scans (`smx5z7p5i/m2`, `smx5zryug/m6`).
+degree bounds, modular point searches, and scoped numerical scans (an audit, an audit).
 A numerically empty locus is evidence, never a theorem; a numerical near-miss is not a witness.
 
 **Verdict.** Untested as a method for CA. It is listed in [[plan/attack-plan]] as a place to spend

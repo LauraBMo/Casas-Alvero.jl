@@ -9,12 +9,9 @@ rel:
   - [part_of, fam/word-universe]
   - [settled_by, res/single-visible-centre]
 refs: []
-swarm: [smx6fojbb/m7]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx6fojbb/m7/single_visible_centre_resultant.md
-    external: true
 ---
 
 # SVC words

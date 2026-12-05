@@ -7,12 +7,9 @@ tags: [proved, degree-24, support, sparse]
 degree: 24
 rel: []
 refs: []
-swarm: [smx639h2f/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx639h2f/m1/report.md
-    external: true
 ---
 
 # Degree 24, ≤5 ordinary monomials

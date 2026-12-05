@@ -32,7 +32,6 @@ include("check.jl")
 include("index.jl")
 include("render.jl")
 include("visuals.jl")
-include("sync.jl")
 include("cli.jl")
 
 export Card, Db, load_db, check_db, build_graph, build_index, main

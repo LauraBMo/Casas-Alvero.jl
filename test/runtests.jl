@@ -12,30 +12,71 @@ const ROOT = normpath(joinpath(@__DIR__, ".."))
     @test_throws CasasAlvero.FrontMatterError CasasAlvero.parse_frontmatter("no front matter")
     @test_throws CasasAlvero.FrontMatterError CasasAlvero.parse_frontmatter("---\na: 1\n")
     @test_throws CasasAlvero.FrontMatterError CasasAlvero.parse_frontmatter("---\na: 1\n\ta: 2\n---\n")
+    @test_throws CasasAlvero.FrontMatterError CasasAlvero.parse_frontmatter("---\na: 1\na: 2\n---\n")
+
+    fm, _ = CasasAlvero.parse_frontmatter("""---
+url: "https://example.org/x"
+links:
+  - title: "A source"
+    url: "https://example.org/y"
+support: code
+---
+""")
+    @test fm["url"] == "https://example.org/x"
+    @test fm["links"][1]["title"] == "A source"
+end
+
+@testset "card rejects bad links" begin
+    @test_throws ArgumentError CasasAlvero.Card("db/res/x.md",
+        "---\nid: res/x\ntitle: t\nkind: result\nstatus: proved\nlinks:\n  - title: x\n    url: \"not-a-url\"\n---\n")
+    @test_throws ArgumentError CasasAlvero.Card("db/res/x.md",
+        "---\nid: res/x\ntitle: t\nkind: result\nstatus: proved\nlinks:\n  - title: x\n---\n")
 end
 
 @testset "the shipped database" begin
     d = load_db(ROOT)
     @test length(d.cards) >= 150
-    # every card is where its id says it is
     @test all(c -> c.relpath == joinpath("db", split(c.id, '/')[1], split(c.id, '/')[2] * ".md"), d.cards)
-    # the validator must be silent about errors
+
     F = check_db(d)
     errs = [f for f in F if f.level == :error]
     for e in errs
         @info "error" e.code e.where e.msg
     end
     @test isempty(errs)
-    # one connected graph, no containment cycles
+
     g = build_graph(d)
     @test length(CasasAlvero.components(g)) == 1
     @test isempty(CasasAlvero.relation_cycles(g, "part_of"))
+
     # every strong family claim reaches a result card
     unanchored = [c.id for c in d.cards
                   if c.kind == "family" && c.status in ("excluded", "counterexample", "near-miss")
                   && !any(t -> d.byid[t].kind == "result",
                           [t for (r, t, _) in c.rel if r == "settled_by" && haskey(d.byid, t)])]
     @test isempty(unanchored)
+
+    # no leftovers of the session-era provenance
+    @test !isfile(joinpath(ROOT, "data", "reports.tsv"))
+end
+
+@testset "provenance fields" begin
+    d = load_db(ROOT)
+    for c in d.cards
+        @test c.support in ("code", "text", "none")
+        if c.support == "code"
+            @test any(e -> startswith(String(e["path"]), "checks/"), c.evidence)
+        end
+        for (t, u) in c.links
+            @test startswith(u, "http")
+            @test !isempty(t)
+        end
+        if c.kind == "reference" && !isempty(c.url)
+            @test startswith(c.url, "http")
+        end
+    end
+    # reference cards carry a link
+    @test all(c -> !isempty(c.url) || !isempty(c.links), [c for c in d.cards if c.kind == "reference"])
 end
 
 @testset "in-repo checks exist" begin
@@ -58,22 +99,17 @@ end
         for f in ("index.json", "g.dot", "g.mmd", "index.html")
             @test isfile(joinpath(tmp, f))
         end
+        html = read(joinpath(tmp, "index.html"), String)
+        @test occursin("id=\"tabgraph\"", html)      # the graph tab is part of the page
+        @test occursin("katex", html)                # maths rendering is wired
         @test occursin("\"cards\"", read(joinpath(tmp, "index.json"), String))
-        @test occursin("flowchart", read(joinpath(tmp, "g.mmd"), String))
     end
 end
 
-@testset "sync inventory" begin
-    mktempdir() do tmp
-        # a miniature run tree: one member with a report, one without
-        mkpath(joinpath(tmp, "runs", "sm123", "m1"))
-        mkpath(joinpath(tmp, "runs", "sm123", "m2"))
-        write(joinpath(tmp, "runs", "sm123", "m1", "report.md"), "# A report\n\ntext\n")
-        out = joinpath(tmp, "reports.tsv")
-        rows = CasasAlvero.write_reports_tsv(joinpath(tmp, "runs"), out)
-        @test length(rows) == 2
-        @test rows[1].id == "sm123/m1" && rows[1].title == "A report"
-        @test rows[2].id == "sm123/m2" && rows[2].title == "(no markdown report)"
-        @test CasasAlvero.read_report_ids(out) == ["sm123/m1", "sm123/m2"]
-    end
+@testset "math survives markdown" begin
+    out = CasasAlvero._inline2("a **b** \$x_1^2\$ c")
+    @test occursin("<strong>b</strong>", out)
+    @test occursin("class=\"math\"", out)
+    @test occursin("x_1^2", out)                     # underscores untouched inside maths
+    @test !occursin("\$", out)
 end

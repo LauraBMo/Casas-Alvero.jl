@@ -8,12 +8,9 @@ degree: 35
 rel:
   - [uses, res/n35-two-witness]
 refs: []
-swarm: [smx69iv9s/m1]
+support: text
 created: 2026-12-02
 updated: 2026-12-02
-evidence:
-  - path: ../.ultramath/smx69iv9s/m1/reduction.md
-    external: true
 ---
 
 # The 3+1 class

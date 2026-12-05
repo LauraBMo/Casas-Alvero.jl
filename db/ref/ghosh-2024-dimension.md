@@ -7,7 +7,8 @@ tags: [dimension-bound, arithmetic, finiteness]
 rel:
   - [uses, meth/resultant-dictionary]
 refs: []
-swarm: [smwz3dkrn/m7]
+url: "https://arxiv.org/abs/2402.18717"
+support: text
 created: 2026-12-02
 updated: 2026-12-02
 ---
