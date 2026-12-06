@@ -27,6 +27,7 @@ digraph containment {
   "fam/incidence-five-root-n1" [label="incidence-five-root-n1\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h4-omitted-slot" [label="incidence-h4-omitted-slot\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h5-omitted-slot" [label="incidence-h5-omitted-slot\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
+  "fam/incidence-h6-open-moment-target" [label="incidence-h6-open-moment-target\n[partial]" fillcolor="#fff6e0" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-mixed-centre-n2" [label="incidence-mixed-centre-n2\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-rational-multicell" [label="incidence-rational-multicell\n[partial]" fillcolor="#fff6e0" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-residual-12-n3" [label="incidence-residual-12-n3\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
@@ -95,6 +96,7 @@ digraph containment {
   "fam/incidence-five-root-n1" -> "fam/word-universe";
   "fam/incidence-h4-omitted-slot" -> "fam/word-universe";
   "fam/incidence-h5-omitted-slot" -> "fam/word-universe";
+  "fam/incidence-h6-open-moment-target" -> "fam/word-universe";
   "fam/incidence-mixed-centre-n2" -> "fam/word-universe";
   "fam/incidence-rational-multicell" -> "fam/word-universe";
   "fam/incidence-residual-12-n3" -> "fam/word-universe";
