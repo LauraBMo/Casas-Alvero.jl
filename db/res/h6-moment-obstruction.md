@@ -1,6 +1,6 @@
 ---
 id: res/h6-moment-obstruction
-title: "h=6 omits a quintic reality input and the arbitrary-weight binomial bound"
+title: "h=6 moment system and the remaining arbitrary-weight binomial bound"
 kind: result
 status: obstruction
 tags: [h6, moment-transport, quintic-reality, resolvent-obstruction]
@@ -34,7 +34,12 @@ contradicts $f(0)<0$. Thus the only remaining type is one real node $r>1$ plus t
 The exact sixth-root quintic has one real node at $2$ and two nonreal conjugate pairs, realizes
 $m_6=M+6E$ at equality $E=1$, and is only a local complex moment control.
 
-**Open obligations:** prove or refute quintic reality on all positive-weight configurations; and,
-even if reality is assumed, prove or refute $E\le\binom M6$ for the arbitrary integer-weight pair
-power-sum equations. This report proves neither and therefore is not an h=6 A-route exclusion or a
+**Remaining obligation after the reality proof:** the original moment reduction in this card was a
+precise no-go for mechanically repeating $h=5$. A later vertical-line argument, independently checked
+and now recorded in [[res/h6-reality-separation]], proves the node quintic real for $h=6$. It does not
+infer $h\ge7$, where the degree of the imaginary correction can exceed two.
+
+That new argument eliminates the quintic-reality obstruction, not the arbitrary-weight inequality.
+The exact open problem that remains is $E\le\binom M6$ for the real-node/two-pair power-sum equations.
+This card therefore proves a moment/resolvent reduction, not an h=6 A-route exclusion or a
 counterexample to universal IA.

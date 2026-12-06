@@ -1,6 +1,6 @@
 ---
 id: fam/incidence-h6-open-moment-target
-title: "The h=6 omitted slot: conditional one-real/two-pair geometry, still open"
+title: "The h=6 omitted slot: real one-node/two-pair geometry, bound open"
 kind: family
 status: partial
 tags: [component-incidence, h6, omitted-slot, open-inequality]
@@ -22,8 +22,12 @@ multiplicities and nonreal residuals are allowed. The transport gives
 $$m_1=\cdots=m_5=M,\qquad m_6=M+6E,\qquad E=\binom N6,$$
 and has endpoint signs and node laws of the opposite parity from $h=5$.
 
-If the node quintic is real, five-real and three-real configurations are impossible, leaving only
-one real node $r>1$ with two nonreal conjugate pairs. **Reality itself is not proved.** Even given
-that simplification, arbitrary positive-integer weights still require $E\le\binom M6$ for the pair
-power-sum equations; this inequality is not yet a theorem. Exact sixth-root data realize it at
-$E=1=\binom66$, so any further comparison must be non-strict. No full $h=6$ exclusion is claimed.
+Real-coefficient analysis first excludes five-real and three-real configurations. The subsequently
+proved vertical-line obstruction establishes reality in the remaining quadratic branch, leaving only
+one real node $r>1$ with two nonreal conjugate pairs. See [[res/h6-reality-separation]] for that
+proof, which does not extend automatically to $h\ge7$.
+
+The remaining problem is the arbitrary positive-integer coefficient inequality
+$E\le\binom M6$ for the real-node/two-pair power-sum equations. Exact sixth-root data realize equality
+at $E=1=\binom66$, so any further comparison must be non-strict. **The bound is not yet a theorem,
+and no full $h=6$ exclusion is claimed.**
