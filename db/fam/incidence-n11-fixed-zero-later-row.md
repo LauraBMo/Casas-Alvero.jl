@@ -21,5 +21,6 @@ at the simple terminal $c$, and automatic order $1$ at zero. The order-three zer
 actual additional constraint because zero has exact multiplicity two.
 
 This fixed exact-open associated pattern is impossible in characteristic zero by a definite nonzero
-integer resultant. It proves no general $(a,b)$ statement and no universal IA/CA: arbitrary
-zero-later-row configurations remain open, with $(3,1)$ the first named uncovered pair.
+integer resultant. The separate $(3,1)$ case is now closed in
+[[fam/incidence-n11-fixed-31-zero-later-row]]. Arbitrary zero-later-row configurations remain open;
+no general $(a,b)$ statement or universal IA/CA conclusion follows.
