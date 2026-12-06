@@ -29,6 +29,8 @@ digraph containment {
   "fam/incidence-h5-omitted-slot" [label="incidence-h5-omitted-slot\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h6-equal-noncollision-multiplicity" [label="incidence-h6-equal-noncollision-multiplicity\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h6-even-repeated-pairs" [label="incidence-h6-even-repeated-pairs\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
+  "fam/incidence-h6-first-repeated-pair-m8" [label="incidence-h6-first-repeated-pair-m8\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
+  "fam/incidence-h6-nonnegative-envelopes" [label="incidence-h6-nonnegative-envelopes\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h6-open-moment-target" [label="incidence-h6-open-moment-target\n[partial]" fillcolor="#fff6e0" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h6-simple-pair-multiplicities" [label="incidence-h6-simple-pair-multiplicities\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-h6-two-cubic" [label="incidence-h6-two-cubic\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
@@ -37,6 +39,7 @@ digraph containment {
   "fam/incidence-n11-fixed-zero-later-row" [label="incidence-n11-fixed-zero-later-row\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-n11-terminal-later-orders" [label="incidence-n11-terminal-later-orders\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-n11-zero-later-row" [label="incidence-n11-zero-later-row\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
+  "fam/incidence-n12-zero-later-row" [label="incidence-n12-zero-later-row\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-rational-multicell" [label="incidence-rational-multicell\n[partial]" fillcolor="#fff6e0" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-residual-12-n3" [label="incidence-residual-12-n3\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
   "fam/incidence-simple-terminal-n10" [label="incidence-simple-terminal-n10\n[excluded]" fillcolor="#e8f5ec" color="#1f6feb" fontcolor="#1f2328"];
@@ -108,6 +111,8 @@ digraph containment {
   "fam/incidence-h5-omitted-slot" -> "fam/word-universe";
   "fam/incidence-h6-equal-noncollision-multiplicity" -> "fam/word-universe";
   "fam/incidence-h6-even-repeated-pairs" -> "fam/incidence-h6-open-moment-target";
+  "fam/incidence-h6-first-repeated-pair-m8" -> "fam/incidence-h6-open-moment-target";
+  "fam/incidence-h6-nonnegative-envelopes" -> "fam/incidence-h6-open-moment-target";
   "fam/incidence-h6-open-moment-target" -> "fam/word-universe";
   "fam/incidence-h6-simple-pair-multiplicities" -> "fam/incidence-h6-open-moment-target";
   "fam/incidence-h6-two-cubic" -> "fam/incidence-h6-open-moment-target";
@@ -116,6 +121,7 @@ digraph containment {
   "fam/incidence-n11-fixed-zero-later-row" -> "fam/word-universe";
   "fam/incidence-n11-terminal-later-orders" -> "fam/word-universe";
   "fam/incidence-n11-zero-later-row" -> "fam/word-universe";
+  "fam/incidence-n12-zero-later-row" -> "fam/word-universe";
   "fam/incidence-rational-multicell" -> "fam/word-universe";
   "fam/incidence-residual-12-n3" -> "fam/word-universe";
   "fam/incidence-simple-terminal-n10" -> "fam/word-universe";
