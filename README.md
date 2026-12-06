@@ -12,7 +12,7 @@ it does is make the state of the search *checkable*: every card that says a fami
 point at a result card, and that result must point at evidence and a command.
 
 ```
-257 cards · 77 families · 141 results · 9 methods · 17 references · 7 strata · 5 questions · 1 plan
+259 cards · 78 families · 143 results · 9 methods · 17 references · 7 strata · 5 questions · 1 plan
 52 web sources linked · 4 claims with runnable checks · every card readable in a browser
 ```
 
@@ -40,7 +40,7 @@ From Julia:
 
 ```julia
 using CasasAlvero
-d = load_db(".")                     # 257 cards
+d = load_db(".")                     # 259 cards
 d.byid["fam/n35-centred-5-term"].status      # :excluded
 [node.id for node in d.cards if node.status == "open"]
 ```
