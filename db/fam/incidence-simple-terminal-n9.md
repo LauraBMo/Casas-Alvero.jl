@@ -22,6 +22,7 @@ order $2$ to the simple terminal $c$.
 
 This configuration is impossible in characteristic zero for every integer $a,b$ in the stated range,
 with repeated and nonreal residual roots allowed. Separate exact computations subsequently closed
-[[fam/incidence-simple-terminal-n10]], [[fam/incidence-simple-terminal-n11-full-top]], and
-[[fam/incidence-simple-terminal-n12]], so residual degree $N=13$ is now the next uncertified member
+[[fam/incidence-simple-terminal-n10]], [[fam/incidence-simple-terminal-n11-full-top]],
+[[fam/incidence-simple-terminal-n12]], and [[fam/incidence-simple-terminal-n13]], so residual degree
+$N=14$ is now the next uncertified member
 on this particular line. No all-$N$ induction or general Casas–Alvero statement follows.

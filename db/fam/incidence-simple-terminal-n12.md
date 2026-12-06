@@ -29,5 +29,5 @@ including embedded nonreduced structure.
 
 **Shorter assignment caveat:** the literal twelve-row list $n-1,\ldots,n-12$ remains open. It
 determines $q_1,\ldots,q_{12}$ but does not imply the next error coefficient $q_{13}$ vanishes.
-In the full-top-run sequence the next uncertified residual degree is $N=13$; no all-$N$ induction
-or general Casas–Alvero statement follows.
+With [[fam/incidence-simple-terminal-n13]] now closed, the next uncertified full-top degree is
+$N=14$; no all-$N$ induction or general Casas–Alvero statement follows.
