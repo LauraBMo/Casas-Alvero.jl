@@ -21,6 +21,7 @@ at the simple terminal $c$, and automatic order $1$ at zero. The order-three zer
 actual additional constraint because zero has exact multiplicity two.
 
 This fixed exact-open associated pattern is impossible in characteristic zero by a definite nonzero
-integer resultant. The separate $(3,1)$ case is now closed in
-[[fam/incidence-n11-fixed-31-zero-later-row]]. Arbitrary zero-later-row configurations remain open;
-no general $(a,b)$ statement or universal IA/CA conclusion follows.
+integer resultant. The separate $(3,1)$ case is recorded in
+[[fam/incidence-n11-fixed-31-zero-later-row]]. Both fixed evaluations are now specializations of the
+arbitrary-parameter exclusion [[fam/incidence-n11-zero-later-row]]. This card remains the fixed
+normalization anchor; collision faces and universal IA/CA are not covered.

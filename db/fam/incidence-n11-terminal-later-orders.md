@@ -23,6 +23,7 @@ to $z$ and both original orders $3$ and $2$ to the simple terminal $c$.
 
 This configuration is impossible in characteristic zero for every stated integer pair, including
 embedded associated primes and repeated/nonreal residuals. It does not use or imply $Q_{12}=0$;
-that extra row belongs to the separate full-top family. Collision faces and arbitrary zero-later-row
-patterns are not included. With residual degree twelve now closed, the corrected full-top sequence
-has $N=13$ next, not a universal induction.
+that extra row belongs to the separate full-top family. Collision faces are not included. The
+arbitrary-parameter zero-later-row alternative is settled separately in
+[[fam/incidence-n11-zero-later-row]]. With residual degree twelve now closed, the corrected full-top
+sequence has $N=13$ next, not a universal induction.

@@ -39,7 +39,11 @@ precise no-go for mechanically repeating $h=5$. A later vertical-line argument, 
 and now recorded in [[res/h6-reality-separation]], proves the node quintic real for $h=6$. It does not
 infer $h\ge7$, where the degree of the imaginary correction can exceed two.
 
-That new argument eliminates the quintic-reality obstruction, not the arbitrary-weight inequality.
-The exact open problem that remains is $E\le\binom M6$ for the real-node/two-pair power-sum equations.
-This card therefore proves a moment/resolvent reduction, not an h=6 A-route exclusion or a
-counterexample to universal IA.
+That new argument eliminates the quintic-reality obstruction, not the general arbitrary-weight
+inequality. The remaining global problem is $E\le\binom M6$ for the real-node/two-pair power-sum
+equations, with distinct exact exceptions now proved in [[res/h6-simple-pair-rolle-bound]],
+[[res/h6-even-repeated-pair-bound]], and [[res/h6-two-cubic-moment-family]]. The general weighted
+reformulation is recorded in [[res/h6-weighted-discriminant-identity]].
+
+This card therefore proves a moment/resolvent reduction, not a general h=6 A-route exclusion or a
+counterexample to universal IA. Arbitrary asymmetric weights and the Hasse gap remain open.

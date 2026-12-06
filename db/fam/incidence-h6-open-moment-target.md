@@ -27,7 +27,13 @@ proved vertical-line obstruction establishes reality in the remaining quadratic 
 one real node $r>1$ with two nonreal conjugate pairs. See [[res/h6-reality-separation]] for that
 proof, which does not extend automatically to $h\ge7$.
 
-The remaining problem is the arbitrary positive-integer coefficient inequality
-$E\le\binom M6$ for the real-node/two-pair power-sum equations. Exact sixth-root data realize equality
-at $E=1=\binom66$, so any further comparison must be non-strict. **The bound is not yet a theorem,
-and no full $h=6$ exclusion is claimed.**
+The general remaining problem is the arbitrary positive-integer coefficient inequality
+$E\le\binom M6$ for the real-node/two-pair power-sum equations. It is now proved on the named
+subfamilies [[fam/incidence-h6-simple-pair-multiplicities]] ($m=n=1$, arbitrary $b,k$),
+[[fam/incidence-h6-even-repeated-pairs]] (common even weights $B,m$), and
+[[fam/incidence-h6-two-cubic]] (independent two-cubic orbit weights). These are genuine exclusions
+on their original higher-row subfaces, not merely numerical examples.
+
+Exact sixth-root data realize equality at $E=1=\binom66$, so any further comparison must be
+non-strict. **Arbitrary asymmetric weights outside those forms, and the separate Hasse-gap branch,
+remain open. The general bound is not yet a theorem, and no full $h=6$ exclusion is claimed.**

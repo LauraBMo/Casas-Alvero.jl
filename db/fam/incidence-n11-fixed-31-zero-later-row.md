@@ -23,5 +23,6 @@ terminal $c$, and automatic order $1$ at zero. The order-three zero value is the
 $H_3G(0)=tR(0)\ne0$, so the nontrivial next original zero equation is $H_4G(0)=0$.
 
 This fixed associated pattern is impossible in characteristic zero by a definite nonzero integer
-resultant. The unassigned error coefficient $Q_{12}$ is never set to zero. Arbitrary $(a,b)$,
-collision faces and positive characteristic are not covered; universal IA/PH/CA remain open.
+resultant. The unassigned error coefficient $Q_{12}$ is never set to zero. Its value is a fixed
+scalar anchor for the arbitrary-parameter theorem [[fam/incidence-n11-zero-later-row]]. Collision
+faces and positive characteristic are not covered; universal IA/PH/CA remain open.
