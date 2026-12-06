@@ -25,5 +25,5 @@ This configuration is impossible in characteristic zero for every stated integer
 embedded associated primes and repeated/nonreal residuals. It does not use or imply $Q_{12}=0$;
 that extra row belongs to the separate full-top family. Collision faces are not included. The
 arbitrary-parameter zero-later-row alternative is settled separately in
-[[fam/incidence-n11-zero-later-row]]. With residual degrees twelve and thirteen now closed, the
-corrected full-top sequence has $N=14$ next, not a universal induction.
+[[fam/incidence-n11-zero-later-row]]. With residual degrees twelve through fourteen now closed on
+the composite and zero-row lines, the corrected full-top sequence has $N=15$ next, not a universal induction.

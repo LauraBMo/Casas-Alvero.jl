@@ -36,4 +36,4 @@ The fixed degree-$16$ word $(1^{13},2,0)$ separately checks all fifteen original
 729 critical-matrix entries. Bareiss and Berkowitz give the same nonzero determinant
 $$-3^{13}5^{13}7^{12}\cdot408082925744022559.$$
 That is one word-specific B control, not a universal determinant. The shorter twelve-row system,
-collision faces, $N\ge14$, all-$N$ induction and universal IA/PH/Hypothesis L/CA remain open.
+collision faces, $N\ge15$, all-$N$ induction and universal IA/PH/Hypothesis L/CA remain open.

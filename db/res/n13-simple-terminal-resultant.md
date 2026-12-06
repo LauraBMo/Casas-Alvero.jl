@@ -34,5 +34,5 @@ The fixed degree-$17$ word $(1^{14},2,0)$ independently checks all sixteen origi
 32,767 composition summands and 841 critical-matrix entries. Bareiss and Berkowitz give
 $$301018198891882545476949392668753920000000000000
 =2^{42}3^{13}5^{13}\cdot37\cdot421\cdot287812909\cdot7844269\ne0.$$
-That is one fixed-word B control only. Thirteen shorter top rows, collision faces, $N\ge14$,
+That is one fixed-word B control only. Thirteen shorter top rows, collision faces, $N\ge15$,
 all-$N$ induction and universal IA/PH/Hypothesis L/CA remain outside this result.

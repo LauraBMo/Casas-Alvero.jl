@@ -29,6 +29,6 @@ residue fields, including embedded nonreduced structure.
 
 **Shorter assignment caveat:** the literal eleven-row list $n-1,\ldots,n-11$ remains open. It
 determines $q_1,\ldots,q_{11}$ but does not imply the next error coefficient $q_{12}$ vanishes.
-With [[fam/incidence-simple-terminal-n12]] and [[fam/incidence-simple-terminal-n13]] now closed, the
-next uncertified full-top degree is $N=14$; no all-$N$ induction or general Casas–Alvero statement
-follows.
+With [[fam/incidence-simple-terminal-n12]], [[fam/incidence-simple-terminal-n13]], and
+[[fam/incidence-simple-terminal-n14]] now closed, the next full-top degree is $N=15$; no all-$N$
+induction or general Casas–Alvero statement follows.
